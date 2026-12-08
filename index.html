@@ -52,6 +52,29 @@
             position: relative;
             overflow: hidden;
         }
+        .chess-board-split {
+            width: min(39vh, 31vw, 310px);
+            height: min(39vh, 31vw, 310px);
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            border: 4px solid #7c2d12;
+            border-radius: 11px;
+            box-shadow: 0 8px 20px rgba(124, 45, 18, 0.24);
+            position: relative;
+            overflow: hidden;
+            transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        body.nav-collapsed .chess-board-split {
+            width: min(45vh, 33vw, 345px);
+            height: min(45vh, 33vw, 345px);
+        }
+        @media (max-width: 1023px) {
+            .chess-board-split {
+                width: min(44vh, 76vw, 330px);
+                height: min(44vh, 76vw, 330px);
+            }
+        }
         .board-glow-green {
             border-color: #22c55e !important;
             box-shadow: 0 0 20px 6px rgba(34, 197, 94, 0.85), 0 0 42px 12px rgba(34, 197, 94, 0.45) !important;
@@ -163,6 +186,105 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Chế độ trình chiếu: ưu tiên diện tích hai bàn cờ. */
+        .tactical-main { container-type: size; }
+        .tactical-board-wrap { width: min(100%, calc(100vh - 225px)); }
+        @supports (height: 1cqh) {
+            .tactical-board-wrap { width: min(100%, max(180px, calc(100cqh - 150px))); }
+        }
+        .tactical-board-wrap .chess-board-split,
+        body.nav-collapsed .tactical-board-wrap .chess-board-split {
+            width: 100%; height: auto; aspect-ratio: 1 / 1;
+        }
+        .tactical-board-wrap .chess-board-split > div > span { font-size: clamp(10px, 1.1vw, 16px); }
+        @media (max-width: 767px) {
+            .tactical-board-wrap { width: min(100%, 80vw); }
+        }
+        .maze-layout { display:flex; align-items:center; justify-content:center; gap:16px; }
+        .maze-board.chess-board-grid {
+            flex-shrink:0;
+            width:min(100%, 62vw, calc(100vh - 190px));
+            height:auto;
+            aspect-ratio:1 / 1;
+            display:grid;
+            grid-template-columns:repeat(8, minmax(0, 1fr));
+            grid-template-rows:repeat(8, minmax(0, 1fr));
+        }
+        @supports (height:1cqh) { .maze-board.chess-board-grid { width:min(100%, 62vw, max(180px, calc(100cqh - 110px))); } }
+        .maze-board.chess-board-grid > button {
+            width:100%;
+            height:100%;
+            min-width:0;
+            min-height:0;
+            aspect-ratio:1 / 1;
+            padding:0;
+            margin:0;
+            border:none;
+            outline:none;
+            appearance:none;
+            -webkit-appearance:none;
+            background-clip:padding-box;
+        }
+        .maze-panel {flex:1; max-width:430px; min-width:250px;}
+        .maze-coordinate {font-size:clamp(10px,1.1vw,16px);font-weight:900;color:#7c2d12;z-index:20;}
+        .maze-goal {background:#facc15!important;box-shadow:inset 0 0 0 3px #a16207;}
+        .maze-treasure {font-size:clamp(24px,4vw,64px);}
+        .maze-trail { box-shadow: inset 0 0 0 999px rgba(52, 211, 153, 0.18); }
+        .maze-trail::after {
+            content:'';
+            position:absolute;
+            width:22%;
+            height:22%;
+            border-radius:9999px;
+            background:rgba(5, 150, 105, 0.92);
+            top:50%;left:50%;transform:translate(-50%,-50%);
+            z-index:4;
+        }
+        .maze-current { box-shadow: inset 0 0 0 4px rgba(37, 99, 235, 0.7); }
+        .maze-step-badge {
+            position:absolute;
+            bottom:2px;
+            left:2px;
+            font-size:10px;
+            line-height:1;
+            font-weight:900;
+            min-width:18px;
+            height:18px;
+            border-radius:9999px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#ecfdf5;
+            color:#065f46;
+            border:1px solid #10b981;
+            z-index:7;
+            padding:0 4px;
+        }
+        .maze-gift-box { min-height:84px; }
+        @media(max-width:767px){.maze-layout{flex-direction:column;}.maze-board.chess-board-grid{width:min(85vw,100%);}.maze-panel{max-width:none;width:100%;}}
+
+        .maze-reward-stage { position:relative; isolation:isolate; overflow:hidden; min-height:112px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        .maze-reward-stage .reward-main { display:inline-block; font-size:40px; line-height:1.25; animation:rewardPop .65s cubic-bezier(.18,.89,.32,1.28) both; }
+        .maze-reward-particle { position:absolute; left:50%; top:50%; pointer-events:none; font-size:25px; animation:rewardBurst 1.65s ease-out both; animation-delay:var(--delay); z-index:-1; }
+        .maze-reward-stage.reward-star { background:radial-gradient(ellipse at center,#fffde7,#fde68a); border-color:#eab308; box-shadow:0 0 22px #fbbf2477; }
+        .reward-star .reward-main { font-size:58px; filter:drop-shadow(0 0 10px #f59e0b); animation:rewardPop .65s both, rewardShine 1s .65s ease-in-out 2 alternate; }
+        .maze-reward-selected { animation:rewardPop .55s both; }
+        @keyframes rewardPop { 0%{transform:scale(.3);opacity:0} 70%{transform:scale(1.16);opacity:1} 100%{transform:scale(1);opacity:1} }
+        @keyframes rewardBurst { 0%{transform:translate(-50%,-50%) scale(.3);opacity:0} 15%{opacity:1} 85%{opacity:1} 100%{transform:translate(var(--x),var(--y)) rotate(var(--rot)) scale(.8);opacity:0} }
+        @keyframes rewardShine { from{transform:scale(1)} to{transform:scale(1.16);filter:drop-shadow(0 0 18px #eab308)} }
+        @media(prefers-reduced-motion:reduce){.maze-reward-particle{display:none}.reward-main,.maze-reward-selected{animation:none!important}}
+    
+        .knowledge-toolbar { position:sticky; top:0; z-index:40; background:#fffdf8; padding-top:8px; border-radius:12px; }
+        .knowledge-scroll > div { flex-shrink:0; }
+        .focus-lesson { display:flex; flex-direction:column; align-items:center; gap:8px; }
+        .focus-lesson .chess-board-grid { width: min(62vh, 78vw, 680px); height: min(62vh, 78vw, 680px); grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr)); }
+        body.nav-collapsed .focus-lesson .chess-board-grid { width:min(70vh,78vw,760px); height:min(70vh,78vw,760px); }
+        .focus-lesson .chess-board-grid > div { min-width:0; min-height:0; }
+        .focus-lesson .chess-board-grid > div > span {font-size:clamp(12px,1.3vw,19px);}
+        .lesson-headline { font-size:clamp(20px,2.4vw,38px); line-height:1.2; text-align:center; color:#7c2d12; font-weight:800; margin:8px 0; }
+        .lesson-feedback {width:100%; max-width:760px; text-align:center;}
+        .focus-triple .chess-board-mini {width:min(29vw,48vh,440px); height:min(29vw,48vh,440px); grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:repeat(8,minmax(0,1fr));}
+        @media(max-width:767px){.focus-triple .chess-board-mini{width:min(76vw,50vh);height:min(76vw,50vh);}}
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden text-slate-800">
@@ -572,7 +694,7 @@
                     if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
 
                     const occ = pieces[`${nr},${nc}`];
-                    if (occ && occ[0] === 'w') continue;
+                    if (occ && (occ[0] === 'w' || occ[1] === 'K')) continue;
 
                     const threats = getBlackThreatsOnSquare(pieces, kr, kc, nr, nc);
                     if (threats.length === 0) {
@@ -830,20 +952,20 @@
         ];
 
         // =========================================================
-        // 7. 6 HỘP QUÀ BÍ MẬT (2 HỘP CÓ ⭐ NGÔI SAO TÍCH ĐIỂM)
+        // 7. 6 HỘP QUÀ BÍ MẬT (1 HỘP CÓ ⭐ NGÔI SAO TÍCH ĐIỂM)
         // =========================================================
         const NON_STAR_GIFTS = [
-            { hasStar: false, icon: '👏', title: 'Tràng Pháo Tay Giòn Giã!', desc: 'Tính toán quá xuất sắc! Thử vận may săn Ngôi Sao ở bài tiếp theo nhé! (Hộp này không có sao)' },
-            { hasStar: false, icon: '🏅', title: 'Huy Hiệu Siêu Nhí Dũng Cảm!', desc: 'Tư duy chiến thuật rất chắc chắn! (Hộp này không có sao)' },
-            { hasStar: false, icon: '🍀', title: 'Cỏ Bốn Lá May Mắn!', desc: 'Chúc con mở trúng Ngôi Sao ở lần mở hộp quà tiếp theo! (Hộp này không có sao)' },
-            { hasStar: false, icon: '🎈', title: 'Bóng Bay Chiến Thắng!', desc: 'Tuyệt vời lắm! Con đã vượt qua thử thách một cách thuyết phục! (Hộp này không có sao)' }
+            { hasStar: false, icon: '👏', title: 'Tràng Pháo Tay Giòn Giã!', desc: 'Tính toán quá xuất sắc! Thử vận may săn Ngôi Sao ở bài tiếp theo nhé!' },
+            { hasStar: false, icon: '🏅', title: 'Huy Hiệu Siêu Nhí Dũng Cảm!', desc: 'Tư duy chiến thuật rất chắc chắn!' },
+            { hasStar: false, icon: '🍀', title: 'Cỏ Bốn Lá May Mắn!', desc: 'Chúc con mở trúng Ngôi Sao ở lần mở hộp quà tiếp theo!' },
+            { hasStar: false, icon: '🎈', title: 'Bóng Bay Chiến Thắng!', desc: 'Tuyệt vời lắm! Con đã vượt qua thử thách một cách thuyết phục!' }
         ];
 
         function generateSixGiftBoxes() {
             const boxes = [
                 { hasStar: true, icon: '⭐', title: '+1 NGÔI SAO MAY MẮN!', desc: 'Chúc mừng con! 1 Ngôi Sao lấp lánh đã được cộng vào Kho Ngôi Sao!' },
-                { hasStar: true, icon: '⭐', title: '+1 NGÔI SAO MAY MẮN!', desc: 'Quá may mắn! Con nhận thêm 1 Ngôi Sao chiến thắng!' },
-                ...NON_STAR_GIFTS
+                ...NON_STAR_GIFTS,
+                { ...NON_STAR_GIFTS[0] }
             ];
             for (let i = boxes.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -851,6 +973,2165 @@
             }
             return boxes;
         }
+
+        // =========================================================
+        // 7B. DỮ LIỆU & ENGINE KIỂM TRA NƯỚC CHIẾU (25 BÀI TẬP)
+        // =========================================================
+        const PIECE_VN_NAME = {
+            P: 'Tốt',
+            N: 'Mã',
+            B: 'Tượng',
+            R: 'Xe',
+            Q: 'Hậu',
+            K: 'Vua'
+        };
+
+        function isPseudoLegalMove(pieces, fr, fc, tr, tc) {
+            if (fr === tr && fc === tc) return false;
+            if (tr < 0 || tr > 7 || tc < 0 || tc > 7) return false;
+            const code = pieces[`${fr},${fc}`];
+            if (!code) return false;
+            const color = code[0];
+            const type = code[1];
+            const target = pieces[`${tr},${tc}`];
+            if (target && target[0] === color) return false;
+            if (target && target[1] === 'K') return false;
+
+            const dr = tr - fr;
+            const dc = tc - fc;
+            const adr = Math.abs(dr);
+            const adc = Math.abs(dc);
+
+            if (type === 'N') {
+                return (adr === 2 && adc === 1) || (adr === 1 && adc === 2);
+            }
+            if (type === 'K') {
+                return adr <= 1 && adc <= 1;
+            }
+            if (type === 'P') {
+                const dir = color === 'w' ? -1 : 1;
+                const startRow = color === 'w' ? 6 : 1;
+                if (dc === 0 && dr === dir && !target) return true;
+                if (dc === 0 && dr === 2 * dir && fr === startRow && !target && !pieces[`${fr + dir},${fc}`]) return true;
+                if (adc === 1 && dr === dir && target && target[0] !== color) return true;
+                return false;
+            }
+            if (type === 'R' || type === 'B' || type === 'Q') {
+                const isStraight = dr === 0 || dc === 0;
+                const isDiag = adr === adc;
+                if (type === 'R' && !isStraight) return false;
+                if (type === 'B' && !isDiag) return false;
+                if (type === 'Q' && !isStraight && !isDiag) return false;
+
+                const stepR = dr === 0 ? 0 : dr / adr;
+                const stepC = dc === 0 ? 0 : dc / adc;
+                let r = fr + stepR;
+                let c = fc + stepC;
+                while (r !== tr || c !== tc) {
+                    if (pieces[`${r},${c}`]) return false;
+                    r += stepR;
+                    c += stepC;
+                }
+                return true;
+            }
+            return false;
+        }
+
+        function findKingPos(pieces, color) {
+            const targetCode = `${color}K`;
+            for (const [key, code] of Object.entries(pieces)) {
+                if (code === targetCode) {
+                    return key.split(',').map(Number);
+                }
+            }
+            return null;
+        }
+
+        function getCheckersAgainstKing(pieces, kingColor) {
+            const kPos = findKingPos(pieces, kingColor);
+            if (!kPos) return [];
+            const [kr, kc] = kPos;
+            const enemyColor = kingColor === 'w' ? 'b' : 'w';
+            const checkers = [];
+            const inBounds = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+
+            Object.entries(pieces).forEach(([key, code]) => {
+                if (!code || code[0] !== enemyColor) return;
+                const [r, c] = key.split(',').map(Number);
+                const type = code[1];
+
+                if (type === 'K') {
+                    if (Math.abs(r - kr) <= 1 && Math.abs(c - kc) <= 1) {
+                        checkers.push({ r, c, type });
+                    }
+                } else if (type === 'P') {
+                    const dir = enemyColor === 'w' ? -1 : 1;
+                    if (r + dir === kr && Math.abs(c - kc) === 1) {
+                        checkers.push({ r, c, type });
+                    }
+                } else if (type === 'N') {
+                    const adr = Math.abs(r - kr);
+                    const adc = Math.abs(c - kc);
+                    if ((adr === 2 && adc === 1) || (adr === 1 && adc === 2)) {
+                        checkers.push({ r, c, type });
+                    }
+                } else {
+                    const dirs = [];
+                    if (type === 'R' || type === 'Q') dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);
+                    if (type === 'B' || type === 'Q') dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);
+                    dirs.forEach(([sr, sc]) => {
+                        let nr = r + sr;
+                        let nc = c + sc;
+                        while (inBounds(nr, nc)) {
+                            if (nr === kr && nc === kc) {
+                                checkers.push({ r, c, type });
+                                break;
+                            }
+                            if (pieces[`${nr},${nc}`]) break;
+                            nr += sr;
+                            nc += sc;
+                        }
+                    });
+                }
+            });
+
+            return checkers;
+        }
+
+        // =========================================================
+        // 7B-1. PHIẾU BÀI TẬP: 24 BÀI TÌM NƯỚC CHIẾU (PDF)
+        // =========================================================
+        const WORKSHEET_CHECK_24 = [
+    {
+        "id": 1,
+        "turn": "w",
+        "pieces": {
+            "0,2": "bR",
+            "0,5": "bK",
+            "1,1": "bP",
+            "1,6": "bP",
+            "2,1": "bP",
+            "2,5": "bN",
+            "4,5": "wB",
+            "5,6": "wP",
+            "6,5": "wP",
+            "6,6": "wK",
+            "6,7": "wP",
+            "7,0": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 1: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Tượng Trắng ở ô f4.",
+        "hintFrom": [
+            4,
+            5
+        ],
+        "hintTo": [
+            2,
+            3
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 2,
+        "turn": "b",
+        "pieces": {
+            "0,2": "bR",
+            "1,1": "bP",
+            "1,3": "bN",
+            "1,4": "bK",
+            "1,5": "bP",
+            "1,6": "bB",
+            "3,4": "bP",
+            "4,4": "wP",
+            "5,2": "wN",
+            "5,3": "wK",
+            "5,6": "wB",
+            "6,0": "wP",
+            "6,1": "wP",
+            "7,7": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 2: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Xe Đen ở ô c8.",
+        "hintFrom": [
+            0,
+            2
+        ],
+        "hintTo": [
+            5,
+            2
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 3,
+        "turn": "w",
+        "pieces": {
+            "0,0": "bR",
+            "0,4": "bK",
+            "1,5": "bP",
+            "1,6": "bP",
+            "2,2": "bP",
+            "2,4": "bP",
+            "3,2": "bB",
+            "3,4": "wP",
+            "5,7": "wP",
+            "6,5": "wP",
+            "6,6": "wB",
+            "7,4": "wR",
+            "7,6": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 3: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Tượng Trắng ở ô g2.",
+        "hintFrom": [
+            6,
+            6
+        ],
+        "hintTo": [
+            2,
+            2
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 4,
+        "turn": "b",
+        "pieces": {
+            "1,1": "bP",
+            "1,4": "bK",
+            "1,6": "bP",
+            "1,7": "bP",
+            "2,0": "bP",
+            "2,5": "bN",
+            "4,2": "wK",
+            "5,1": "wP",
+            "5,5": "wB",
+            "6,1": "wP",
+            "6,6": "wP",
+            "6,7": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 4: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Tốt Đen ở ô b7.",
+        "hintFrom": [
+            1,
+            1
+        ],
+        "hintTo": [
+            3,
+            1
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 5,
+        "turn": "b",
+        "pieces": {
+            "0,3": "bR",
+            "1,0": "bP",
+            "1,1": "bP",
+            "1,2": "bP",
+            "1,4": "bK",
+            "1,5": "bP",
+            "1,6": "bP",
+            "2,2": "bN",
+            "3,4": "bP",
+            "4,2": "wP",
+            "4,4": "wP",
+            "5,2": "wN",
+            "6,0": "wP",
+            "6,1": "wP",
+            "6,5": "wK",
+            "6,6": "wP",
+            "6,7": "wP",
+            "7,4": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 5: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Xe Đen ở ô d8.",
+        "hintFrom": [
+            0,
+            3
+        ],
+        "hintTo": [
+            6,
+            3
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 6,
+        "turn": "w",
+        "pieces": {
+            "0,7": "bR",
+            "2,0": "bP",
+            "2,6": "bB",
+            "3,0": "wP",
+            "3,4": "bK",
+            "3,6": "bP",
+            "4,4": "wP",
+            "4,5": "bP",
+            "5,5": "wP",
+            "6,4": "wN",
+            "6,5": "wK",
+            "7,3": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 6: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Xe Trắng ở ô d1.",
+        "hintFrom": [
+            7,
+            3
+        ],
+        "hintTo": [
+            3,
+            3
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 7,
+        "turn": "w",
+        "pieces": {
+            "0,2": "bR",
+            "0,3": "bQ",
+            "0,4": "bK",
+            "0,5": "bB",
+            "0,6": "bN",
+            "0,7": "bR",
+            "1,0": "bP",
+            "1,1": "bP",
+            "1,4": "bP",
+            "1,5": "bP",
+            "1,6": "bP",
+            "1,7": "bP",
+            "2,3": "bP",
+            "3,2": "bP",
+            "3,3": "wP",
+            "4,4": "wP",
+            "5,1": "wP",
+            "6,0": "wP",
+            "6,5": "wP",
+            "6,6": "wP",
+            "6,7": "wP",
+            "7,0": "wR",
+            "7,1": "wN",
+            "7,3": "wQ",
+            "7,4": "wK",
+            "7,5": "wB",
+            "7,7": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 7: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Tượng Trắng ở ô f1.",
+        "hintFrom": [
+            7,
+            5
+        ],
+        "hintTo": [
+            3,
+            1
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 8,
+        "turn": "b",
+        "pieces": {
+            "0,0": "bR",
+            "0,4": "bK",
+            "0,5": "bB",
+            "0,7": "bR",
+            "1,0": "bP",
+            "1,1": "bP",
+            "1,2": "bP",
+            "1,5": "bP",
+            "1,6": "bP",
+            "1,7": "bP",
+            "2,2": "bN",
+            "2,3": "bQ",
+            "2,5": "bN",
+            "3,6": "wB",
+            "4,3": "bP",
+            "4,4": "wP",
+            "5,5": "wN",
+            "6,0": "wP",
+            "6,1": "wP",
+            "6,2": "wP",
+            "6,5": "wP",
+            "6,6": "wP",
+            "6,7": "wP",
+            "7,0": "wR",
+            "7,1": "wN",
+            "7,3": "wQ",
+            "7,4": "wK",
+            "7,7": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 8: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Hậu Đen ở ô d6.",
+        "hintFrom": [
+            2,
+            3
+        ],
+        "hintTo": [
+            4,
+            1
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 9,
+        "turn": "w",
+        "pieces": {
+            "1,4": "bK",
+            "1,6": "bP",
+            "2,2": "bP",
+            "2,4": "bP",
+            "2,5": "bP",
+            "3,2": "wP",
+            "3,3": "bN",
+            "3,4": "wN",
+            "4,7": "wP",
+            "5,6": "wP",
+            "6,5": "wP",
+            "6,6": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 9: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Mã Trắng ở ô e5.",
+        "hintFrom": [
+            3,
+            4
+        ],
+        "hintTo": [
+            2,
+            2
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 10,
+        "turn": "b",
+        "pieces": {
+            "0,4": "bK",
+            "1,0": "bP",
+            "1,1": "bP",
+            "1,4": "bB",
+            "1,6": "bP",
+            "1,7": "bP",
+            "2,5": "bP",
+            "4,1": "bN",
+            "4,4": "wP",
+            "4,5": "wB",
+            "5,1": "wP",
+            "5,4": "wN",
+            "6,0": "wP",
+            "6,6": "wP",
+            "6,7": "wP",
+            "7,4": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 10: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Mã Đen ở ô b4.",
+        "hintFrom": [
+            4,
+            1
+        ],
+        "hintTo": [
+            5,
+            3
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 11,
+        "turn": "w",
+        "pieces": {
+            "0,0": "bK",
+            "0,2": "bR",
+            "1,0": "bP",
+            "1,2": "bP",
+            "1,4": "bQ",
+            "1,5": "bP",
+            "1,6": "bP",
+            "2,5": "bB",
+            "3,0": "wP",
+            "4,2": "wP",
+            "4,5": "wP",
+            "5,6": "wN",
+            "6,0": "wQ",
+            "6,7": "wP",
+            "7,3": "wR",
+            "7,6": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 11: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Hậu Trắng ở ô a2.",
+        "hintFrom": [
+            6,
+            0
+        ],
+        "hintTo": [
+            6,
+            6
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 12,
+        "turn": "w",
+        "pieces": {
+            "1,4": "bR",
+            "1,7": "bP",
+            "2,3": "bK",
+            "2,6": "bN",
+            "5,5": "wP",
+            "6,3": "wB",
+            "6,6": "wK",
+            "7,7": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 12: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Tượng Trắng ở ô d2.",
+        "hintFrom": [
+            6,
+            3
+        ],
+        "hintTo": [
+            4,
+            1
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 13,
+        "turn": "w",
+        "pieces": {
+            "0,6": "bK",
+            "1,0": "bR",
+            "1,5": "bP",
+            "2,1": "bP",
+            "2,4": "bB",
+            "5,0": "wB",
+            "5,2": "wR",
+            "6,1": "wP",
+            "6,7": "wP",
+            "7,6": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 13: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Xe Trắng ở ô c3.",
+        "hintFrom": [
+            5,
+            2
+        ],
+        "hintTo": [
+            0,
+            2
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 14,
+        "turn": "w",
+        "pieces": {
+            "0,5": "bR",
+            "1,1": "bP",
+            "1,6": "bK",
+            "2,2": "bB",
+            "2,5": "bP",
+            "3,2": "wP",
+            "4,2": "wK",
+            "4,5": "wP",
+            "5,3": "wB",
+            "6,4": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 14: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Xe Trắng ở ô e2.",
+        "hintFrom": [
+            6,
+            4
+        ],
+        "hintTo": [
+            1,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 15,
+        "turn": "w",
+        "pieces": {
+            "0,2": "bQ",
+            "0,6": "bK",
+            "1,1": "bP",
+            "2,2": "bP",
+            "2,5": "bP",
+            "3,4": "bP",
+            "4,2": "wP",
+            "4,4": "wQ",
+            "5,6": "wP",
+            "6,6": "wP",
+            "7,7": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 15: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Hậu Trắng ở ô e4.",
+        "hintFrom": [
+            4,
+            4
+        ],
+        "hintTo": [
+            1,
+            7
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 16,
+        "turn": "b",
+        "pieces": {
+            "0,0": "bR",
+            "0,5": "bK",
+            "1,0": "bP",
+            "1,6": "bP",
+            "2,1": "bP",
+            "2,4": "wB",
+            "2,5": "bP",
+            "3,4": "bN",
+            "4,7": "wP",
+            "6,0": "wP",
+            "6,1": "wP",
+            "6,3": "wR",
+            "6,7": "wK"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 16: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Mã Đen ở ô e5.",
+        "hintFrom": [
+            3,
+            4
+        ],
+        "hintTo": [
+            4,
+            6
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 17,
+        "turn": "b",
+        "pieces": {
+            "1,5": "bK",
+            "2,1": "bP",
+            "2,4": "bP",
+            "4,6": "bQ",
+            "6,1": "wK",
+            "6,2": "wP",
+            "7,4": "wQ"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 17: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Hậu Đen ở ô g4.",
+        "hintFrom": [
+            4,
+            6
+        ],
+        "hintTo": [
+            1,
+            6
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 18,
+        "turn": "w",
+        "pieces": {
+            "0,2": "bR",
+            "1,1": "bP",
+            "1,5": "bP",
+            "1,6": "bK",
+            "2,6": "bP",
+            "3,5": "wP",
+            "3,6": "wP",
+            "5,2": "wP",
+            "6,4": "wK",
+            "7,6": "wR"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 18: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Tốt Trắng ở ô f5.",
+        "hintFrom": [
+            3,
+            5
+        ],
+        "hintTo": [
+            2,
+            5
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 19,
+        "turn": "w",
+        "pieces": {
+            "1,5": "bK",
+            "2,3": "wK",
+            "2,5": "bP",
+            "2,6": "bP",
+            "3,1": "bR",
+            "5,5": "wP",
+            "6,4": "wR",
+            "6,6": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 19: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Xe Trắng ở ô e2.",
+        "hintFrom": [
+            6,
+            4
+        ],
+        "hintTo": [
+            1,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 20,
+        "turn": "b",
+        "pieces": {
+            "1,1": "bP",
+            "1,4": "bP",
+            "2,2": "bP",
+            "2,3": "bK",
+            "4,1": "wP",
+            "4,2": "wP",
+            "4,3": "wK",
+            "5,1": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 20: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Tốt Đen ở ô e7.",
+        "hintFrom": [
+            1,
+            4
+        ],
+        "hintTo": [
+            3,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 21,
+        "turn": "b",
+        "pieces": {
+            "1,5": "bP",
+            "1,6": "bK",
+            "2,1": "bP",
+            "2,6": "bP",
+            "3,1": "wP",
+            "3,2": "bP",
+            "3,3": "bR",
+            "4,2": "wK",
+            "4,7": "wP",
+            "6,4": "wR",
+            "6,5": "wP",
+            "6,6": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 21: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Xe Đen ở ô d5.",
+        "hintFrom": [
+            3,
+            3
+        ],
+        "hintTo": [
+            4,
+            3
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 22,
+        "turn": "w",
+        "pieces": {
+            "0,6": "bK",
+            "1,5": "bN",
+            "2,3": "bR",
+            "4,6": "wP",
+            "5,6": "wK",
+            "6,4": "wQ"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 22: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Hậu Trắng ở ô e2.",
+        "hintFrom": [
+            6,
+            4
+        ],
+        "hintTo": [
+            0,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 23,
+        "turn": "w",
+        "pieces": {
+            "1,1": "bP",
+            "1,5": "bP",
+            "2,2": "bR",
+            "2,6": "bK",
+            "3,3": "wN",
+            "4,4": "wP",
+            "4,5": "wK",
+            "4,6": "wP",
+            "5,7": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 23: Trắng tìm nước chiếu",
+        "prompt": "Trắng đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Đen!",
+        "tip": "Quan sát quân Mã Trắng ở ô d5.",
+        "hintFrom": [
+            3,
+            3
+        ],
+        "hintTo": [
+            1,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Đen. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    },
+    {
+        "id": 24,
+        "turn": "b",
+        "pieces": {
+            "1,1": "bP",
+            "1,4": "bP",
+            "2,2": "bP",
+            "2,3": "bK",
+            "4,1": "wP",
+            "4,2": "wP",
+            "4,3": "wK",
+            "5,1": "wP"
+        },
+        "level": "Phiếu Tìm Nước Chiếu",
+        "title": "Bài 24: Đen tìm nước chiếu",
+        "prompt": "Đen đi trước: Hãy tìm một nước đi hợp lệ để CHIẾU Vua Trắng!",
+        "tip": "Quan sát quân Tốt Đen ở ô e7.",
+        "hintFrom": [
+            1,
+            4
+        ],
+        "hintTo": [
+            3,
+            4
+        ],
+        "explain": "Chính xác! Nước đi hợp lệ đã tấn công Vua Trắng. Khi bị chiếu, đối phương phải tìm cách hóa giải ngay."
+    }
+];
+
+        // 24 bài giải cứu Vua: Ăn quân chiếu
+        const RESCUE_CAPTURE_24 = [
+            {
+                id: 1, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 1: Tượng Trắng hạ gục Xe Đen d1',
+                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN quân đang chiếu!',
+                tip: 'Soi đường chéo từ Tượng Trắng a4 xuống tận ô d1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,0': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
+                hintFrom: [4, 0], hintTo: [7, 3],
+                explain: 'Tượng Trắng a4 lùi chéo ăn gọn Xe Đen d1 (Txd1), giải nguy cho Vua Trắng!'
+            },
+            {
+                id: 2, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 2: Mã Trắng nhảy chữ L tiêu diệt Xe e1',
+                prompt: 'Xe Đen e1 đang chiếu Vua Trắng (g1)! Hãy dùng quân Trắng ĂN Xe Đen e1!',
+                tip: 'Mã Trắng c2 đứng cách ô e1 đúng 1 bước nhảy chữ L!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,2': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,4': 'bR', '7,6': 'wK' },
+                hintFrom: [6, 2], hintTo: [7, 4],
+                explain: 'Mã Trắng c2 nhảy chữ L ăn Xe Đen e1 (Mxe1), cứu Vua Trắng an toàn!'
+            },
+            {
+                id: 3, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 3: Tốt Trắng ăn chéo Tượng Đen d4',
+                prompt: 'Tượng Đen d4 đang chiếu chéo Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tốt Trắng e3 kiểm soát ô chéo d4 ngay trước mặt!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'bB', '5,4': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [5, 4], hintTo: [4, 3],
+                explain: 'Tốt Trắng e3 ăn chéo Tượng Đen d4 (exd4), chấm dứt đòn chiếu!'
+            },
+            {
+                id: 4, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 4: Tốt Trắng g2 bắt gọn Mã Đen h3',
+                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
+                tip: 'Tốt Trắng g2 có thể ăn chéo lên ô h3!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 6], hintTo: [5, 7],
+                explain: 'Tốt Trắng g2 ăn chéo Mã Đen h3 (gxh3), giải cứu Vua Trắng!'
+            },
+            {
+                id: 5, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 5: Vua Trắng tự tay bắt Hậu Đen g2',
+                prompt: 'Hậu Đen g2 đang chiếu sát mặt Vua Trắng (g1) mà không có người bảo vệ! Hãy ĂN Hậu Đen!',
+                tip: 'Khi quân chiếu đứng sát cạnh và không có quân bảo vệ, chính Vua có thể ăn nó!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'bQ', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 6],
+                explain: 'Hậu Đen g2 không có quân bảo vệ nên Vua Trắng g1 ăn luôn Hậu (Vxg2)!'
+            },
+            {
+                id: 6, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 6: Vua Trắng ăn Xe Đen g2',
+                prompt: 'Xe Đen g2 đang chiếu sát Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Xe Đen!',
+                tip: 'Xe Đen g2 không có quân nào bảo vệ từ xa.',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'bR', '6,7': 'wP', '7,0': 'wR', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 6],
+                explain: 'Vua Trắng g1 ăn gọn Xe Đen g2 (Vxg2) không có người bảo vệ!'
+            },
+            {
+                id: 7, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 7: Xe Trắng a2 quét ngang ăn Hậu g2',
+                prompt: 'Hậu Đen g2 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Xe Trắng a2 nằm trên cùng hàng ngang số 2 với Hậu Đen g2!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,0': 'wR', '6,5': 'wP', '6,6': 'bQ', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 0], hintTo: [6, 6],
+                explain: 'Xe Trắng a2 phóng ngang hàng 2 ăn Hậu Đen g2 (Xxg2) hoặc Vua ăn g2 (Vxg2)!'
+            },
+            {
+                id: 8, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 8: Hậu Trắng d1 bắt gọn Mã Đen f3',
+                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
+                tip: 'Hậu Trắng d1 ngắm chéo tới f3, hoặc Tốt g2 cũng ăn chéo được f3!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'wQ', '7,6': 'wK' },
+                hintFrom: [7, 3], hintTo: [5, 5],
+                explain: 'Hậu Trắng d1 ăn Mã Đen f3 (Hxf3) hoặc Tốt g2 ăn f3 (gxf3) đều giải cứu Vua!'
+            },
+            {
+                id: 9, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
+                title: 'Bài 9: Tượng Đen g4 tiêu diệt Xe Trắng c8',
+                prompt: 'Lượt Đen: Xe Trắng c8 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tượng Đen g4 ngắm dọc đường chéo g4–c8!',
+                pieces: { '0,2': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,6': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 6], hintTo: [0, 2],
+                explain: 'Tượng Đen g4 lùi theo đường chéo ăn Xe Trắng c8 (Txc8), cứu Vua Đen!'
+            },
+            {
+                id: 10, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
+                title: 'Bài 10: Mã Đen c7 nhảy chữ L ăn Xe Trắng e8',
+                prompt: 'Lượt Đen: Xe Trắng e8 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
+                tip: 'Mã Đen c7 nhảy hình chữ L tới ngay ô e8!',
+                pieces: { '0,4': 'wR', '0,6': 'bK', '1,2': 'bN', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [1, 2], hintTo: [0, 4],
+                explain: 'Mã Đen c7 nhảy chữ L ăn gọn Xe Trắng e8 (Mxe8)!'
+            },
+            {
+                id: 11, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
+                title: 'Bài 11: Tốt Đen e6 ăn chéo Tượng Trắng d5',
+                prompt: 'Lượt Đen: Tượng Trắng d5 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tốt Đen đi từ trên xuống dưới và ăn chéo xuống ô d5!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,4': 'bP', '3,3': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [2, 4], hintTo: [3, 3],
+                explain: 'Tốt Đen e6 ăn chéo Tượng Trắng d5 (exd5), giải nguy cho Vua Đen!'
+            },
+            {
+                id: 12, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
+                title: 'Bài 12: Tốt Đen g7 bắt gọn Mã Trắng h6',
+                prompt: 'Lượt Đen: Mã Trắng h6 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tốt Đen g7 ăn chéo xuống ô h6!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,7': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [1, 6], hintTo: [2, 7],
+                explain: 'Tốt Đen g7 ăn chéo Mã Trắng h6 (gxh6), cứu Vua Đen!'
+            },
+            {
+                id: 13, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 13: Xe Trắng b1 lao lên bắt Tượng Đen b7',
+                prompt: 'Tượng Đen b7 đang chiếu Vua Trắng (h1) theo đường chéo dài! Hãy ĂN Tượng Đen!',
+                tip: 'Xe Trắng b1 nằm trên cùng cột b với Tượng Đen b7!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,1': 'bB', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,1': 'wR', '7,7': 'wK' },
+                hintFrom: [7, 1], hintTo: [1, 1],
+                explain: 'Xe Trắng b1 phóng thẳng cột b ăn Tượng Đen b7 (Xxb7)!'
+            },
+            {
+                id: 14, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 14: Xe Trắng e5 lao xuống bắt Mã Đen e2',
+                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
+                tip: 'Xe Trắng e5 nằm ngay trên cột e phía trên Mã Đen e2!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,4': 'wR', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [3, 4], hintTo: [6, 4],
+                explain: 'Xe Trắng e5 lao xuống ăn gọn Mã Đen e2 (Xxe2)!'
+            },
+            {
+                id: 15, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 15: Xe Trắng h5 ăn Hậu Đen h2',
+                prompt: 'Hậu Đen h2 đang chiếu sát Vua Trắng (g1)! Hãy ĂN Hậu Đen ngay!',
+                tip: 'Xe Trắng h5 trên cột h có thể ăn Hậu Đen h2 (và được Vua g1 bảo vệ)!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,7': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'bQ', '7,6': 'wK' },
+                hintFrom: [3, 7], hintTo: [6, 7],
+                explain: 'Xe Trắng h5 lao xuống ăn Hậu Đen h2 (Xxh2) hoặc Vua g1 ăn h2 (Vxh2)!'
+            },
+            {
+                id: 16, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 16: Tốt Trắng b6 bắt sống Hậu Đen a7',
+                prompt: 'Hậu Đen a7 đang chiếu chéo Vua Trắng (g1)! Hãy dùng quân Trắng ĂN Hậu Đen!',
+                tip: 'Tốt Trắng b6 đứng ngay cạnh đường chéo và ăn chéo được ô a7!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bQ', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [2, 1], hintTo: [1, 0],
+                explain: 'Tốt Trắng b6 ăn chéo bắt sống Hậu Đen a7 (bxa7), chiến thắng ngoạn mục!'
+            },
+            {
+                id: 17, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 17: Hậu Trắng f5 bắn chéo ăn Xe Đen b1',
+                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Hậu Trắng f5 ngắm dọc đường chéo f5–b1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,5': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
+                hintFrom: [3, 5], hintTo: [7, 1],
+                explain: 'Hậu Trắng f5 lùi chéo ăn gọn Xe Đen b1 (Hxb1)!'
+            },
+            {
+                id: 18, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 18: Mã Trắng b3 nhảy chữ L bắt Tượng Đen c5',
+                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy ĂN Tượng Đen!',
+                tip: 'Mã Trắng b3 nhảy hình chữ L lên đúng ô c5!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '5,1': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [5, 1], hintTo: [3, 2],
+                explain: 'Mã Trắng b3 nhảy chữ L ăn gọn Tượng Đen c5 (Mxc5)!'
+            },
+            {
+                id: 19, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 19: Tượng Trắng f6 tiêu diệt Tượng Đen d4',
+                prompt: 'Tượng Đen d4 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tượng Trắng f6 ngắm chéo xuống ô d4!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'wB', '4,3': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [2, 5], hintTo: [4, 3],
+                explain: 'Tượng Trắng f6 ăn chéo Tượng Đen d4 (Txd4), cứu Vua Trắng!'
+            },
+            {
+                id: 20, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 20: Xe Trắng a1 quét ngang bắt Xe Đen e1',
+                prompt: 'Xe Đen e1 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Xe Trắng a1 nằm trên cùng hàng ngang số 1 với Xe Đen e1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,0': 'wR', '7,4': 'bR', '7,6': 'wK' },
+                hintFrom: [7, 0], hintTo: [7, 4],
+                explain: 'Xe Trắng a1 lao ngang hàng 1 ăn gọn Xe Đen e1 (Xxe1)!'
+            },
+            {
+                id: 21, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 21: Vua Trắng bắt Tốt Đen f2',
+                prompt: 'Tốt Đen f2 đang chiếu sát Vua Trắng (g1) không có người bảo vệ! Hãy ĂN Tốt Đen!',
+                tip: 'Vua Trắng g1 có thể ăn luôn Tốt Đen f2.',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'bP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 5],
+                explain: 'Tốt Đen f2 không có quân bảo vệ nên Vua Trắng g1 ăn luôn Tốt (Vxf2)!'
+            },
+            {
+                id: 22, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 22: Xe f1 hoặc Tốt g2 tiêu diệt Mã Đen f3',
+                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Xe Trắng f1 trên cột f hoặc Tốt g2 đều ăn được Mã Đen f3!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,6': 'wP', '6,7': 'wP', '7,5': 'wR', '7,6': 'wK' },
+                hintFrom: [7, 5], hintTo: [5, 5],
+                explain: 'Xe Trắng f1 ăn Mã f3 (Xxf3) hoặc Tốt g2 ăn f3 (gxf3) đều cứu Vua Trắng!'
+            },
+            {
+                id: 23, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 23: Hậu Trắng c4 bắt gọn Mã Đen e2',
+                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Hậu Trắng c4 ngắm chéo xuống ô e2!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wQ', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 2], hintTo: [6, 4],
+                explain: 'Hậu Trắng c4 ăn chéo Mã Đen e2 (Hxe2), giải nguy cho Vua Trắng!'
+            },
+            {
+                id: 24, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
+                title: 'Bài 24: Tốt Trắng b4 hạ gục Tượng Đen c5',
+                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
+                tip: 'Tốt Trắng b4 ăn chéo lên ô c5!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '4,1': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 1], hintTo: [3, 2],
+                explain: 'Tốt Trắng b4 ăn chéo Tượng Đen c5 (bxc5), giải cứu Vua Trắng!'
+            }
+        ];
+
+        const RESCUE_BLOCK_24 = [
+            {
+                id: 1, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 1: Mã Trắng g3 lùi về f1 che đường Xe',
+                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách CHE đường chiếu!',
+                tip: 'Đưa quân Trắng vào ô e1 hoặc f1 trên hàng 1 để chắn trước mặt Vua g1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,6': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
+                hintFrom: [5, 6], hintTo: [7, 5],
+                explain: 'Mã Trắng g3 nhảy chữ L về f1 (Mf1), che chắn hoàn toàn tia chiếu của Xe Đen d1!'
+            },
+            {
+                id: 2, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 2: Tốt Trắng e2 tiến lên che đường Tượng',
+                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHE đường chiếu!',
+                tip: 'Đẩy Tốt Trắng e2 lên e3 hoặc e4 để cắt ngang đường chéo c5–g1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,4': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 4], hintTo: [5, 4],
+                explain: 'Tốt Trắng e2 tiến lên e3 (hoặc e4), dựng lá chắn cắt đứt đường chéo của Tượng Đen c5!'
+            },
+            {
+                id: 3, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 3: Tượng Trắng c3 lùi về e1 che Xe Đen',
+                prompt: 'Xe Đen a1 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
+                tip: 'Tượng Trắng c3 có thể lùi chéo xuống ô e1 nằm giữa Xe a1 và Vua g1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,2': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,0': 'bR', '7,6': 'wK' },
+                hintFrom: [5, 2], hintTo: [7, 4],
+                explain: 'Tượng Trắng c3 lùi về e1 (Te1), che chắn an toàn cho Vua Trắng g1!'
+            },
+            {
+                id: 4, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 4: Xe Trắng a4 sang d4 che đường Hậu',
+                prompt: 'Hậu Đen b6 đang chiếu chéo Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
+                tip: 'Tìm ô trên đường chéo b6–g1 mà Xe Trắng a4 có thể đi tới!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bQ', '4,0': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 0], hintTo: [4, 3],
+                explain: 'Xe Trắng a4 tiến ngang sang d4 (Xd4), chắn ngang đường chéo b6–g1 của Hậu Đen!'
+            },
+            {
+                id: 5, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 5: Hậu Trắng d4 lùi về d1 che Xe Đen',
+                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
+                tip: 'Hậu Trắng d4 lùi thẳng cột d xuống ô d1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
+                hintFrom: [4, 3], hintTo: [7, 3],
+                explain: 'Hậu Trắng d4 lùi về d1 (Hd1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 6, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 6: Tốt Trắng d2 tiến 2 bước lên d4 che Tượng',
+                prompt: 'Tượng Đen a7 đang chiếu chéo Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
+                tip: 'Tốt Trắng ở vị trí ban đầu d2 được phép tiến thẳng 2 ô lên d4!',
+                pieces: { '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,3': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 3], hintTo: [4, 3],
+                explain: 'Tốt Trắng d2 tiến 2 ô lên d4 (d4), cắt ngang đường chéo a7–g1 của Tượng Đen!'
+            },
+            {
+                id: 7, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 7: Mã Trắng c2 nhảy lên d4 hoặc e3 che Hậu',
+                prompt: 'Hậu Đen c5 đang chiếu Vua Trắng (g1)! Hãy nhảy Mã Trắng CHE đường chiếu!',
+                tip: 'Từ c2, Mã nhảy chữ L tới d4 hoặc e3 đều nằm trên đường chéo c5–g1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bQ', '6,2': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 2], hintTo: [4, 3],
+                explain: 'Mã Trắng c2 nhảy chữ L lên d4 (Md4) hoặc e3 (Me3), che chắn đường chéo của Hậu Đen!'
+            },
+            {
+                id: 8, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 8: Xe Trắng e4 lùi về e1 che Xe Đen',
+                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
+                tip: 'Xe Trắng e4 lùi thẳng cột e xuống ô e1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,4': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
+                hintFrom: [4, 4], hintTo: [7, 4],
+                explain: 'Xe Trắng e4 lùi xuống e1 (Xe1), che chắn an toàn cho Vua Trắng!'
+            },
+            {
+                id: 9, level: '🛡️ Che Đường Chiếu', turn: 'b',
+                title: 'Bài 9: Mã Đen f6 lùi về e8 che Xe Trắng',
+                prompt: 'Lượt Đen: Xe Trắng b8 đang chiếu Vua Đen (g8)! Hãy dùng Mã Đen CHE đường chiếu!',
+                tip: 'Mã Đen f6 nhảy hình chữ L về ô e8 giữa Xe Trắng b8 và Vua Đen g8!',
+                pieces: { '0,1': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [2, 5], hintTo: [0, 4],
+                explain: 'Mã Đen f6 nhảy chữ L về e8 (Me8), che chắn cho Vua Đen g8!'
+            },
+            {
+                id: 10, level: '🛡️ Che Đường Chiếu', turn: 'b',
+                title: 'Bài 10: Tốt Đen d7 tiến 2 bước lên d5 che Tượng',
+                prompt: 'Lượt Đen: Tượng Trắng b3 đang chiếu Vua Đen (g8)! Hãy đẩy Tốt Đen CHE đường chiếu!',
+                tip: 'Tốt Đen d7 tiến 2 bước xuống d5 để cắt đường chéo b3–g8!',
+                pieces: { '0,6': 'bK', '1,3': 'bP', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,1': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [1, 3], hintTo: [3, 3],
+                explain: 'Tốt Đen d7 tiến 2 bước xuống d5 (d5), che chắn đường chéo của Tượng Trắng!'
+            },
+            {
+                id: 11, level: '🛡️ Che Đường Chiếu', turn: 'b',
+                title: 'Bài 11: Xe Đen e4 tiến lên e6 che đường Hậu',
+                prompt: 'Lượt Đen: Hậu Trắng c4 đang chiếu Vua Đen (g8)! Hãy dùng Xe Đen CHE đường chiếu!',
+                tip: 'Ô e6 nằm ngay trên đường chéo c4–g8 và thẳng cột e của Xe Đen e4!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wQ', '4,4': 'bR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 4], hintTo: [2, 4],
+                explain: 'Xe Đen e4 tiến lên e6 (Xe6), che chắn cho Vua Đen g8!'
+            },
+            {
+                id: 12, level: '🛡️ Che Đường Chiếu', turn: 'b',
+                title: 'Bài 12: Tượng Đen g5 lùi về d8 che Xe Trắng',
+                prompt: 'Lượt Đen: Xe Trắng a8 đang chiếu Vua Đen (g8)! Hãy dùng Tượng Đen CHE đường chiếu!',
+                tip: 'Tượng Đen g5 ngắm chéo lên ô d8 trên hàng ngang số 8!',
+                pieces: { '0,0': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [3, 6], hintTo: [0, 3],
+                explain: 'Tượng Đen g5 lùi chéo về d8 (Td8), che chắn cho Vua Đen g8!'
+            },
+            {
+                id: 13, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 13: Tượng Trắng a3 tiến lên c5 che Hậu Đen',
+                prompt: 'Hậu Đen b6 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
+                tip: 'Ô c5 nằm ngay trên đường chéo b6–g1 và đường chéo từ Tượng a3!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bQ', '5,0': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [5, 0], hintTo: [3, 2],
+                explain: 'Tượng Trắng a3 tiến lên c5 (Tc5), che chắn cho Vua Trắng g1!'
+            },
+            {
+                id: 14, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 14: Mã Trắng d3 lùi về e1 che Xe Đen',
+                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Mã Trắng CHE đường chiếu!',
+                tip: 'Từ d3, Mã nhảy chữ L xuống ô e1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,3': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
+                hintFrom: [5, 3], hintTo: [7, 4],
+                explain: 'Mã Trắng d3 nhảy chữ L về e1 (Me1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 15, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 15: Tốt Trắng d2 tiến 2 bước lên d4 che Tượng',
+                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
+                tip: 'Tốt Trắng d2 tiến 2 bước lên d4 để chắn đường chéo b6–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,3': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 3], hintTo: [4, 3],
+                explain: 'Tốt Trắng d2 tiến 2 ô lên d4 (d4), cắt ngang tia chiếu của Tượng Đen b6!'
+            },
+            {
+                id: 16, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 16: Xe Trắng d4 lùi về d1 che Hậu Đen',
+                prompt: 'Hậu Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
+                tip: 'Xe Trắng d4 lùi thẳng cột d xuống ô d1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bQ', '7,6': 'wK' },
+                hintFrom: [4, 3], hintTo: [7, 3],
+                explain: 'Xe Trắng d4 lùi xuống d1 (Xd1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 17, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 17: Tượng Trắng g4 lùi về e3 che Tượng Đen a7',
+                prompt: 'Tượng Đen a7 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
+                tip: 'Tượng Trắng g4 lùi chéo về e3 để chắn đường chéo a7–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,6': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [4, 6], hintTo: [5, 4],
+                explain: 'Tượng Trắng g4 lùi về e3 (Te3), che chắn an toàn cho Vua Trắng!'
+            },
+            {
+                id: 18, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 18: Hậu Trắng c3 lùi về hàng 1 che Xe Đen b1',
+                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
+                tip: 'Hậu Trắng c3 có thể lùi thẳng về c1 hoặc lùi chéo về e1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,2': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
+                hintFrom: [5, 2], hintTo: [7, 4],
+                explain: 'Hậu Trắng c3 lùi về e1 (He1) hoặc c1 (Hc1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 19, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 19: Tượng Trắng b5 lùi chéo về f1 che Xe Đen',
+                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
+                tip: 'Tượng Trắng b5 ngắm chéo xuống tận ô f1 ngay cạnh Vua Trắng!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,1': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
+                hintFrom: [3, 1], hintTo: [7, 5],
+                explain: 'Tượng Trắng b5 lùi chéo dài về f1 (Tf1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 20, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 20: Mã Trắng f5 nhảy về d4 hoặc e3 che Tượng',
+                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy nhảy Mã Trắng CHE đường chiếu!',
+                tip: 'Từ f5, Mã nhảy chữ L tới d4 hoặc e3 đều chắn đường chéo b6–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '3,5': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [3, 5], hintTo: [4, 3],
+                explain: 'Mã Trắng f5 nhảy chữ L sang d4 (Md4) hoặc e3 (Me3), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 21, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 21: Xe Trắng e6 lùi xuống e3 che Tượng Đen b6',
+                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
+                tip: 'Ô e3 nằm ngay trên đường chéo b6–g1 và thẳng cột e của Xe Trắng e6!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '2,4': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [2, 4], hintTo: [5, 4],
+                explain: 'Xe Trắng e6 lùi xuống e3 (Xe3), che chắn đường chéo của Tượng Đen!'
+            },
+            {
+                id: 22, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 22: Mã Trắng g3 lùi về f1 che Hậu Đen c1',
+                prompt: 'Hậu Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Mã Trắng CHE đường chiếu!',
+                tip: 'Mã Trắng g3 nhảy hình chữ L xuống f1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,6': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bQ', '7,6': 'wK' },
+                hintFrom: [5, 6], hintTo: [7, 5],
+                explain: 'Mã Trắng g3 nhảy chữ L về f1 (Mf1), che chắn cho Vua Trắng!'
+            },
+            {
+                id: 23, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 23: Tốt Trắng e2 tiến 1 bước lên e3 che Hậu',
+                prompt: 'Hậu Đen a7 đang chiếu Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
+                tip: 'Ô e3 nằm ngay trên đường chéo a7–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bQ', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,4': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [6, 4], hintTo: [5, 4],
+                explain: 'Tốt Trắng e2 tiến lên e3 (e3), dựng lá chắn bảo vệ Vua Trắng!'
+            },
+            {
+                id: 24, level: '🛡️ Che Đường Chiếu', turn: 'w',
+                title: 'Bài 24: Hậu Trắng f5 lùi thẳng về f1 che Xe Đen',
+                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
+                tip: 'Hậu Trắng f5 lùi thẳng cột f xuống ô f1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,5': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
+                hintFrom: [3, 5], hintTo: [7, 5],
+                explain: 'Hậu Trắng f5 lùi thẳng về f1 (Hf1), che chắn an toàn cho Vua Trắng!'
+            }
+        ];
+
+        const RESCUE_RUN_24 = [
+            {
+                id: 1, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 1: Vua Trắng bước lên g2 thoát chiếu hàng 1',
+                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy di chuyển Vua (CHẠY) tới ô an toàn!',
+                tip: 'Hàng ngang số 1 đang bị Xe Đen d1 khóa kín — hãy bước Vua lên hàng 2!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 6],
+                explain: 'Vua Trắng g1 bước lên ô trống g2 (Vg2), thoát khỏi tia chiếu ngang của Xe Đen d1!'
+            },
+            {
+                id: 2, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 2: Vua Trắng sang f1 hoặc h1 tránh đường chéo',
+                prompt: 'Tượng Đen c5 đang chiếu chéo Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Tránh đường chéo c5–g1 bằng cách bước ngang sang f1 hoặc h1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1) đều hoàn toàn an toàn!'
+            },
+            {
+                id: 3, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 3: Vua Trắng bước ngang thoát cú nhảy Mã f3',
+                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Mã f3 chỉ kiểm soát g1 và h2 — hai ô f1 và h1 đều an toàn!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1) thoát khỏi tầm nhảy chữ L của Mã Đen!'
+            },
+            {
+                id: 4, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 4: Vua Trắng rời khỏi cột g bị Hậu Đen chiếu',
+                prompt: 'Hậu Đen g6 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Đừng bước lên g2 vì vẫn nằm trên cột g của Hậu Đen — hãy sang f1 hoặc h1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,6': 'bQ', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1) thoát khỏi cột g!'
+            },
+            {
+                id: 5, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 5: Vua Trắng bước ngang tránh Xe Đen g5',
+                prompt: 'Xe Đen g5 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi cột g!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bR', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1) hoàn toàn an toàn!'
+            },
+            {
+                id: 6, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 6: Vua Trắng thoát đường chéo Tượng Đen b6',
+                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Bước ngang sang f1 hoặc h1 để thoát khỏi đường chéo b6–g1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 7, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 7: Vua Trắng tránh cú chiếu của Mã Đen h3',
+                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Mã h3 kiểm soát g1 và f2 — hãy sang f1 hoặc h1!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 8, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 8: Vua Trắng chui lên cửa sổ h2 thoát Hậu',
+                prompt: 'Hậu Đen c1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Ô h2 đang mở cửa chờ Vua Trắng bước lên!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '7,2': 'bQ', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 7],
+                explain: 'Vua Trắng g1 bước chéo lên h2 (Vh2), thoát khỏi hàng ngang số 1!'
+            },
+            {
+                id: 9, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
+                title: 'Bài 9: Vua Đen bước xuống g7 tránh Xe Trắng b8',
+                prompt: 'Lượt Đen: Xe Trắng b8 đang chiếu ngang hàng 8 vào Vua Đen (g8)! Hãy CHẠY Vua!',
+                tip: 'Ô g7 đang trống để Vua Đen lùi xuống!',
+                pieces: { '0,1': 'wR', '0,6': 'bK', '1,5': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [0, 6], hintTo: [1, 6],
+                explain: 'Vua Đen g8 bước xuống g7 (Vg7), thoát khỏi hàng ngang số 8!'
+            },
+            {
+                id: 10, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
+                title: 'Bài 10: Vua Đen sang f8 hoặc h8 tránh Tượng c4',
+                prompt: 'Lượt Đen: Tượng Trắng c4 đang chiếu chéo Vua Đen (g8)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f8 hoặc h8 để rời khỏi đường chéo a2–g8!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [0, 6], hintTo: [0, 5],
+                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8)!'
+            },
+            {
+                id: 11, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
+                title: 'Bài 11: Vua Đen tránh cú nhảy Mã Trắng f6',
+                prompt: 'Lượt Đen: Mã Trắng f6 đang chiếu Vua Đen (g8)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f8 hoặc h8 đều hoàn toàn an toàn!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [0, 6], hintTo: [0, 5],
+                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8)!'
+            },
+            {
+                id: 12, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
+                title: 'Bài 12: Vua Đen rời cột g tránh Hậu Trắng g3',
+                prompt: 'Lượt Đen: Hậu Trắng g3 đang chiếu dọc cột g vào Vua Đen (g8)! Hãy CHẠY Vua!',
+                tip: 'Đừng xuống g7 — hãy bước ngang sang f8 hoặc h8!',
+                pieces: { '0,6': 'bK', '1,5': 'bP', '1,7': 'bP', '5,6': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [0, 6], hintTo: [0, 5],
+                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8) thoát khỏi cột g!'
+            },
+            {
+                id: 13, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 13: Vua Trắng bước lên f2 hoặc g2 thoát Xe d1',
+                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua lên hàng 2!',
+                tip: 'Cả hai ô f2 và g2 đều đang mở sẵn cho Vua Trắng!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 5],
+                explain: 'Vua Trắng g1 bước lên f2 (Vf2) hoặc g2 (Vg2), thoát khỏi hàng 1!'
+            },
+            {
+                id: 14, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 14: Vua Trắng sang f1 hoặc h1 thoát Tượng c5',
+                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f1 hoặc h1 để thoát khỏi đường chéo c5–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 15, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 15: Vua Trắng tránh cú nhảy Mã Đen f3',
+                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước sang f1 hoặc h1 để thoát khỏi tầm kiểm soát của Mã f3!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 16, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 16: Vua Trắng rời cột g thoát Hậu Đen g6',
+                prompt: 'Hậu Đen g6 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f1 hoặc h1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,6': 'bQ', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 17, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 17: Vua Trắng tránh đường chéo Tượng Đen a7',
+                prompt: 'Tượng Đen a7 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi đường chéo a7–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 18, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 18: Vua Trắng lên h2 thoát Xe Đen a1',
+                prompt: 'Xe Đen a1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Ô h2 đang mở cửa để Vua Trắng bước lên!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '7,0': 'bR', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 7],
+                explain: 'Vua Trắng g1 bước lên h2 (Vh2), thoát khỏi hàng ngang số 1!'
+            },
+            {
+                id: 19, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 19: Vua Trắng sang h1 tránh Mã Đen e2',
+                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Cẩn thận vì Mã e2 khóa luôn ô f1!',
+                tip: 'Ô f1 đang bị chính Mã Đen e2 kiểm soát — Vua chỉ chạy được sang h1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 7],
+                explain: 'Tuyệt vời! Mã Đen e2 kiểm soát cả g1 lẫn f1 nên Vua Trắng chạy sang góc an toàn h1 (Vh1)!'
+            },
+            {
+                id: 20, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 20: Vua Trắng thoát đường chéo Hậu Đen c5',
+                prompt: 'Hậu Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi đường chéo c5–g1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 21, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 21: Vua Trắng rời cột g thoát Xe Đen g5',
+                prompt: 'Xe Đen g5 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Bước ngang sang f1 hoặc h1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bR', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 22, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 22: Vua Trắng bước lên g2 thoát Hậu Đen b1',
+                prompt: 'Hậu Đen b1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
+                tip: 'Hậu Đen b1 khóa cả hàng 1 lẫn đường chéo b1–h7 — chỉ duy nhất ô g2 an toàn!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,1': 'bQ', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [6, 6],
+                explain: 'Chính xác! Hậu Đen b1 kiểm soát hàng 1 và đường chéo b1–h7, nên Vua Trắng chỉ chạy được lên g2 (Vg2)!'
+            },
+            {
+                id: 23, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 23: Vua Trắng thoát đường chéo Tượng Đen b6',
+                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Bước ngang sang f1 hoặc h1!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            },
+            {
+                id: 24, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
+                title: 'Bài 24: Vua Trắng thoát cú chiếu Mã Đen h3',
+                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
+                tip: 'Bước sang f1 hoặc h1 để thoát khỏi tầm nhảy của Mã h3!',
+                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
+                hintFrom: [7, 6], hintTo: [7, 5],
+                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
+            }
+        ];
+
+        // =========================================================
+        // 7C. BÀN CỜ CHIẾN THUẬT CHO TỪNG HỌC SINH (TÌM CHIẾU & CỨU VUA)
+        // =========================================================
+        const SingleTacticalBoardCard = ({
+            mode,
+            categoryId,
+            exercises,
+            studentLabel,
+            studentBadgeClass,
+            cardBorderClass,
+            exIdx,
+            onSelectEx,
+            solvedList,
+            onMarkSolved,
+            studentStars,
+            onAddStar,
+            isSplitMode
+        }) => {
+            const safeIdx = exIdx < exercises.length ? exIdx : 0;
+            const curEx = exercises[safeIdx];
+            const initialCheckKing = mode === 'rescue_king' ? findKingPos(curEx.pieces, curEx.turn) : null;
+
+            const [board, setBoard] = useState({ ...curEx.pieces });
+            const [selected, setSelected] = useState(null);
+            const [arrows, setArrows] = useState([]);
+            const [checkKing, setCheckKing] = useState(initialCheckKing);
+            const [status, setStatus] = useState(null);
+            const [giftBoxes, setGiftBoxes] = useState(null);
+            const [pickedGiftIdx, setPickedGiftIdx] = useState(null);
+
+            const loadExercise = (newIdx) => {
+                const validIdx = newIdx < exercises.length ? newIdx : 0;
+                const targetEx = exercises[validIdx];
+                onSelectEx(validIdx);
+                setBoard({ ...targetEx.pieces });
+                setSelected(null);
+                setArrows([]);
+                setCheckKing(mode === 'rescue_king' ? findKingPos(targetEx.pieces, targetEx.turn) : null);
+                setStatus(null);
+                setGiftBoxes(null);
+                setPickedGiftIdx(null);
+            };
+
+            React.useEffect(() => {
+                const validIdx = exIdx < exercises.length ? exIdx : 0;
+                const targetEx = exercises[validIdx];
+                setBoard({ ...targetEx.pieces });
+                setSelected(null);
+                setArrows([]);
+                setCheckKing(mode === 'rescue_king' ? findKingPos(targetEx.pieces, targetEx.turn) : null);
+                setStatus(null);
+                setGiftBoxes(null);
+                setPickedGiftIdx(null);
+            }, [exIdx, categoryId, mode]);
+
+            const handleSquareClick = (r, c) => {
+                if (status && status.ok === true) return;
+                const code = board[`${r},${c}`];
+                const enemyColor = curEx.turn === 'w' ? 'b' : 'w';
+
+                if (code && code[0] === curEx.turn) {
+                    SoundFX.click();
+                    setSelected([r, c]);
+                    if (status && status.ok === false) {
+                        setStatus(null);
+                        setArrows([]);
+                    }
+                    return;
+                }
+
+                if (!selected) {
+                    SoundFX.click();
+                    setStatus({
+                        ok: null,
+                        title: `👆 Bấm chọn quân ${curEx.turn === 'w' ? 'Trắng' : 'Đen'} trước nhé!`,
+                        msg: mode === 'rescue_king'
+                            ? `Sau đó bấm vào ô đích để cứu Vua ${curEx.turn === 'w' ? 'Trắng' : 'Đen'} đang bị chiếu!`
+                            : `Sau đó bấm vào ô đích để tung đòn CHIẾU Vua ${enemyColor === 'b' ? 'Đen' : 'Trắng'}!`
+                    });
+                    return;
+                }
+
+                const [fr, fc] = selected;
+                const movingCode = board[`${fr},${fc}`];
+
+                if (!isPseudoLegalMove(board, fr, fc, r, c)) {
+                    SoundFX.error();
+                    setSelected(null);
+                    setStatus({
+                        ok: false,
+                        title: `⚠️ Quân ${PIECE_VN_NAME[movingCode[1]]} không đi được tới ô ${toSquareCoord(r, c)}!`,
+                        msg: 'Hãy kiểm tra lại hướng đi của quân cờ hoặc vật cản trên đường đi nhé!'
+                    });
+                    return;
+                }
+
+                const nextBoard = { ...board };
+                nextBoard[`${r},${c}`] = movingCode;
+                delete nextBoard[`${fr},${fc}`];
+
+                const ownCheckers = getCheckersAgainstKing(nextBoard, curEx.turn);
+                if (ownCheckers.length > 0) {
+                    SoundFX.error();
+                    setSelected(null);
+                    setStatus({
+                        ok: false,
+                        title: mode === 'rescue_king'
+                            ? '🚨 Vua vẫn đang bị chiếu!'
+                            : '🚫 Nước đi phạm luật!',
+                        msg: mode === 'rescue_king'
+                            ? 'Sau nước đi này Vua vẫn chưa thoát chiếu. Hãy thử lại nhé!'
+                            : 'Không được để Vua bên mình rơi vào thế bị chiếu!'
+                    });
+                    return;
+                }
+
+                if (mode === 'rescue_king') {
+                    // Kiểm tra xem có khớp phương pháp của phiếu bài tập (ĂN / CHE / CHẠY) không
+                    const hadTargetPiece = Boolean(board[`${r},${c}`]);
+                    const isKingMove = movingCode[1] === 'K';
+                    let matchesCategoryMethod = true;
+                    let methodTip = '';
+
+                    if (categoryId === 'capture' && !hadTargetPiece) {
+                        matchesCategoryMethod = false;
+                        methodTip = '👍 Nước này cũng cứu được Vua, nhưng phiếu này đang luyện cách 🗡️ ĂN quân đang chiếu — hãy thử ăn quân đang chiếu nhé!';
+                    } else if (categoryId === 'block' && (hadTargetPiece || isKingMove)) {
+                        matchesCategoryMethod = false;
+                        methodTip = '👍 Nước này cũng cứu được Vua, nhưng phiếu này đang luyện cách 🛡️ CHE đường chiếu — hãy đưa quân vào chắn giữa nhé!';
+                    } else if (categoryId === 'run' && !isKingMove) {
+                        matchesCategoryMethod = false;
+                        methodTip = '👍 Nước này cũng cứu được Vua, nhưng phiếu này đang luyện cách 🏃 DI CHUYỂN VUA (CHẠY) — hãy di chuyển Vua nhé!';
+                    }
+
+                    if (!matchesCategoryMethod) {
+                        SoundFX.click();
+                        setSelected(null);
+                        setArrows([{ fromR: fr, fromC: fc, toR: r, toC: c, color: '#f59e0b', dashed: true }]);
+                        setStatus({
+                            ok: false,
+                            title: '💡 Đúng luật nhưng chưa đúng phương pháp của phiếu!',
+                            msg: methodTip
+                        });
+                        return;
+                    }
+
+                    setBoard(nextBoard);
+                    setSelected(null);
+                    setCheckKing(null);
+                    setArrows([{ fromR: fr, fromC: fc, toR: r, toC: c, color: '#22c55e' }]);
+                    setStatus({
+                        ok: true,
+                        title: '🎉 GIẢI CỨU VUA THÀNH CÔNG!',
+                        msg: curEx.explain
+                    });
+                    onMarkSolved(safeIdx);
+                    SoundFX.victory();
+
+                    setTimeout(() => {
+                        setGiftBoxes(generateSixGiftBoxes());
+                        setPickedGiftIdx(null);
+                    }, 480);
+                    return;
+                }
+
+                // Chế độ Tìm nước chiếu (mode === 'find_check')
+                const enemyCheckers = getCheckersAgainstKing(nextBoard, enemyColor);
+                if (enemyCheckers.length > 0) {
+                    const eKingPos = findKingPos(nextBoard, enemyColor);
+                    setBoard(nextBoard);
+                    setSelected(null);
+                    setCheckKing(eKingPos);
+
+                    const resultArrows = [
+                        { fromR: fr, fromC: fc, toR: r, toC: c, color: '#22c55e' }
+                    ];
+                    enemyCheckers.forEach(chk => {
+                        if (eKingPos) {
+                            resultArrows.push({
+                                fromR: chk.r, fromC: chk.c,
+                                toR: eKingPos[0], toC: eKingPos[1],
+                                color: '#ef4444', dashed: true
+                            });
+                        }
+                    });
+                    setArrows(resultArrows);
+                    setStatus({
+                        ok: true,
+                        title: '🎉 CHIẾU VUA (+) THÀNH CÔNG!',
+                        msg: curEx.explain
+                    });
+                    onMarkSolved(safeIdx);
+                    SoundFX.victory();
+
+                    setTimeout(() => {
+                        setGiftBoxes(generateSixGiftBoxes());
+                        setPickedGiftIdx(null);
+                    }, 480);
+                } else {
+                    SoundFX.error();
+                    setSelected(null);
+                    setArrows([{ fromR: fr, fromC: fc, toR: r, toC: c, color: '#f59e0b', dashed: true }]);
+                    setStatus({
+                        ok: false,
+                        title: `🤔 Nước đi ${toSquareCoord(fr, fc)} → ${toSquareCoord(r, c)} chưa CHIẾU được Vua!`,
+                        msg: `Vua ${enemyColor === 'b' ? 'Đen' : 'Trắng'} vẫn chưa bị tấn công trực tiếp. Hãy tìm nước chiếu nhé!`
+                    });
+                }
+            };
+
+            const handlePickGift = (idx) => {
+                if (!giftBoxes || pickedGiftIdx !== null) return;
+                const chosen = giftBoxes[idx];
+                setPickedGiftIdx(idx);
+                if (chosen.hasStar) {
+                    SoundFX.victory();
+                    onAddStar();
+                } else {
+                    SoundFX.unlock();
+                }
+            };
+
+            const boxStyles = [
+                'from-rose-100 to-rose-200 border-rose-500',
+                'from-sky-100 to-sky-200 border-sky-500',
+                'from-emerald-100 to-emerald-200 border-emerald-500',
+                'from-amber-100 to-amber-200 border-amber-500',
+                'from-purple-100 to-purple-200 border-purple-500',
+                'from-orange-100 to-orange-200 border-orange-500'
+            ];
+
+            return (
+                <div className={`bg-white rounded-3xl p-2.5 sm:p-3 border-4 ${cardBorderClass} shadow-lg flex flex-col justify-between relative overflow-hidden`}>
+                    <div>
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                            <div className="flex items-center gap-1.5">
+                                <span className={`px-2.5 py-0.5 rounded-full text-xs font-black border-2 ${studentBadgeClass}`}>
+                                    {studentLabel}
+                                </span>
+                                <span className={`px-2 py-0.5 rounded-lg text-[11px] font-extrabold border ${
+                                    curEx.turn === 'w'
+                                        ? 'bg-amber-50 text-amber-950 border-amber-400'
+                                        : 'bg-slate-800 text-white border-slate-950'
+                                }`}>
+                                    {curEx.turn === 'w' ? '⚪ Trắng đi' : '⚫ Đen đi'}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center gap-1.5">
+                                <span className="bg-amber-300 text-amber-950 px-2 py-0.5 rounded-full text-xs font-black border border-amber-600">
+                                    ⭐ {studentStars}
+                                </span>
+                                <button
+                                    onClick={() => {
+                                        SoundFX.check();
+                                        setArrows([{
+                                            fromR: curEx.hintFrom[0], fromC: curEx.hintFrom[1],
+                                            toR: curEx.hintTo[0], toC: curEx.hintTo[1],
+                                            color: '#eab308'
+                                        }]);
+                                    }}
+                                    disabled={status && status.ok === true}
+                                    className="btn-3d bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-500 px-2 py-0.5 rounded-lg text-[11px] font-extrabold"
+                                >
+                                    💡 Gợi ý
+                                </button>
+                                <button
+                                    onClick={() => { SoundFX.click(); loadExercise(safeIdx); }}
+                                    className="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-lg text-[11px] font-extrabold"
+                                >
+                                    ↺
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Thanh chọn nhanh danh sách bài tập */}
+                        <div className="grid gap-0.5 mb-1.5" style={{ gridTemplateColumns: 'repeat(12, minmax(0, 1fr))' }}>
+                            {exercises.map((item, i) => {
+                                const done = solvedList[i];
+                                const cur = i === safeIdx;
+                                return (
+                                    <button
+                                        key={`${categoryId}-${item.id}`}
+                                        onClick={() => { SoundFX.click(); loadExercise(i); }}
+                                        className={`h-5 rounded text-[10px] font-extrabold border transition-all ${
+                                            cur
+                                                ? 'bg-[#7c2d12] text-amber-100 border-amber-400 scale-105 font-black'
+                                                : done
+                                                ? 'bg-emerald-500 text-white border-emerald-700'
+                                                : 'bg-amber-50 text-slate-700 border-amber-200 hover:bg-amber-100'
+                                        }`}
+                                    >
+                                        {done && !cur ? '✓' : item.id}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    <div className={`flex ${isSplitMode ? 'flex-col' : 'flex-col lg:flex-row'} items-center gap-1 my-auto`}>
+                        <div className={`relative shrink-0 ${isSplitMode ? 'tactical-board-wrap' : ''}`}>
+                            <div className={`${isSplitMode ? 'chess-board-split' : 'chess-board-grid'} ${
+                                status && status.ok === true ? 'board-glow-green' : status && status.ok === false ? 'board-glow-red' : ''
+                            }`}>
+                                {Array.from({ length: 64 }).map((_, idx) => {
+                                    const r = Math.floor(idx / 8);
+                                    const c = idx % 8;
+                                    const isLight = (r + c) % 2 === 0;
+                                    const code = board[`${r},${c}`];
+                                    const isSel = selected && selected[0] === r && selected[1] === c;
+                                    const isChk = checkKing && checkKing[0] === r && checkKing[1] === c;
+
+                                    return (
+                                        <div
+                                            key={idx}
+                                            onClick={() => handleSquareClick(r, c)}
+                                            className={`flex items-center justify-center relative cursor-pointer ${
+                                                isLight ? 'sq-light' : 'sq-dark'
+                                            } ${isSel ? 'sq-selected' : ''} ${isChk ? 'sq-king-check' : ''}`}
+                                        >
+                                            {c === 0 && (
+                                                <span className={`absolute top-0.5 left-0.5 text-[9px] font-extrabold ${isLight ? 'text-[#9a3412]' : 'text-[#fef3c7]'}`}>
+                                                    {8 - r}
+                                                </span>
+                                            )}
+                                            {r === 7 && (
+                                                <span className={`absolute bottom-0 right-0.5 text-[9px] font-extrabold ${isLight ? 'text-[#9a3412]' : 'text-[#fef3c7]'}`}>
+                                                    {BOARD_FILES[c]}
+                                                </span>
+                                            )}
+                                            {code && (
+                                                <div className="piece-svg-wrap z-10">
+                                                    <ChessPiece type={code[1]} color={code[0]} />
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            <BoardOverlay arrows={arrows} />
+                        </div>
+
+                        <div className={`w-full ${isSplitMode ? '' : 'flex-1 space-y-1.5'}`}>
+                            {!isSplitMode && <div className="bg-amber-50 rounded-2xl p-2.5 border-2 border-amber-200">
+                                <span className="inline-block bg-[#7c2d12] text-amber-100 text-[10px] font-extrabold px-2 py-0.5 rounded-md mb-0.5">
+                                    {curEx.level}
+                                </span>
+                                <h3 className="text-xs sm:text-sm font-extrabold text-[#7c2d12] leading-snug">{curEx.title}</h3>
+                                <p className="text-xs font-bold text-slate-800 mt-0.5 leading-snug">{curEx.prompt}</p>
+                            </div>}
+
+                            {status ? (
+                                <div className={`rounded-2xl ${isSplitMode ? 'px-2 py-1 flex flex-wrap items-center justify-between gap-1' : 'p-2.5'} border-2 bounce-in ${
+                                    status.ok === true
+                                        ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                                        : status.ok === false
+                                        ? 'bg-rose-50 border-rose-400 text-rose-950 shake'
+                                        : 'bg-sky-50 border-sky-300 text-sky-900'
+                                }`}>
+                                    <div className="font-extrabold text-xs mb-0.5">{status.title}</div>
+                                    {!isSplitMode && <p className="text-[11px] font-bold leading-snug bg-white/85 p-1.5 rounded-xl border border-slate-200">
+                                        {status.msg}
+                                    </p>}
+                                    {status.ok === true && (
+                                        <div className="flex flex-wrap items-center justify-end gap-1.5 mt-1.5">
+                                            <button
+                                                onClick={() => {
+                                                    SoundFX.click();
+                                                    setGiftBoxes(generateSixGiftBoxes());
+                                                    setPickedGiftIdx(null);
+                                                }}
+                                                className="btn-3d bg-amber-400 hover:bg-amber-300 text-amber-950 font-black px-2.5 py-1 rounded-xl border-2 border-amber-700 text-[11px]"
+                                            >
+                                                🎁 6 Hộp Quà
+                                            </button>
+                                            <button
+                                                onClick={() => {
+                                                    SoundFX.click();
+                                                    loadExercise((safeIdx + (isSplitMode ? 2 : 1)) % exercises.length);
+                                                }}
+                                                className="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-2.5 py-1 rounded-xl border-2 border-emerald-800 text-[11px]"
+                                            >
+                                                Bài tiếp ➡️
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            ) : !isSplitMode ? (
+                                <div className="bg-sky-50 rounded-xl p-2 border border-sky-200 text-[11px] font-bold text-sky-950">
+                                    💡 Mẹo: {curEx.tip}
+                                </div>
+                            ) : null}
+                        </div>
+                    </div>
+
+                    {giftBoxes && (
+                        <div className="absolute inset-0 bg-white/95 backdrop-blur-sm z-30 p-3 flex flex-col items-center justify-center text-center bounce-in">
+                            <span className={`px-3 py-0.5 rounded-full text-xs font-black border-2 mb-1 ${studentBadgeClass}`}>
+                                🎉 {studentLabel} — Hoàn thành Bài {curEx.id}!
+                            </span>
+                            <h4 className="text-base sm:text-lg font-extrabold text-[#7c2d12]">
+                                🎁 Chọn 1 Trong 6 Hộp Quà Bí Mật!
+                            </h4>
+                            <p className="text-[11px] font-bold text-slate-600 mb-2">
+                                Có <b className="text-amber-700">1 hộp chứa ⭐ +1 Ngôi Sao</b> và <b>5 hộp quà khích lệ</b>!
+                            </p>
+
+                            <div className="grid grid-cols-3 gap-2 w-full max-w-sm my-1">
+                                {giftBoxes.map((item, idx) => {
+                                    const isPicked = pickedGiftIdx === idx;
+                                    const isRevealed = pickedGiftIdx !== null;
+                                    return (
+                                        <button
+                                            key={idx}
+                                            onClick={() => handlePickGift(idx)}
+                                            disabled={isRevealed}
+                                            className={`btn-3d rounded-2xl p-2 border-3 flex flex-col items-center justify-center min-h-[76px] transition-all ${
+                                                isPicked
+                                                    ? item.hasStar
+                                                        ? 'bg-gradient-to-b from-yellow-200 to-amber-300 border-amber-600 scale-105 shadow-lg ring-2 ring-amber-400'
+                                                        : 'bg-gradient-to-b from-sky-100 to-indigo-100 border-indigo-500 scale-105 shadow-lg ring-2 ring-indigo-300'
+                                                    : isRevealed
+                                                    ? item.hasStar
+                                                        ? 'bg-amber-50 border-amber-300 opacity-75'
+                                                        : 'bg-slate-100 border-slate-300 opacity-60'
+                                                    : `bg-gradient-to-b ${boxStyles[idx]} gift-wobble cursor-pointer`
+                                            }`}
+                                        >
+                                            <span className="text-2xl sm:text-3xl">{isRevealed ? item.icon : '🎁'}</span>
+                                            <span className="font-black text-[11px] text-slate-900 leading-tight mt-0.5">
+                                                {isRevealed ? (item.hasStar ? '+1 ⭐ Sao' : 'Khích lệ') : `Hộp ${idx + 1}`}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {pickedGiftIdx !== null && (
+                                <div className={`w-full max-w-sm rounded-xl p-2 border-2 mt-1.5 text-xs font-bold bounce-in ${
+                                    giftBoxes[pickedGiftIdx].hasStar
+                                        ? 'bg-amber-50 border-amber-500 text-amber-950'
+                                        : 'bg-sky-50 border-sky-400 text-sky-950'
+                                }`}>
+                                    <div className="font-black">{giftBoxes[pickedGiftIdx].icon} {giftBoxes[pickedGiftIdx].title}</div>
+                                    <div className="text-[11px]">{giftBoxes[pickedGiftIdx].desc}</div>
+                                </div>
+                            )}
+
+                            <div className="flex items-center gap-2 mt-2">
+                                <button
+                                    onClick={() => { SoundFX.click(); setGiftBoxes(null); }}
+                                    className="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-900 font-extrabold px-3.5 py-1 rounded-xl border-2 border-slate-400 text-xs"
+                                >
+                                    Xem lại bàn cờ
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        SoundFX.click();
+                                        loadExercise((safeIdx + (isSplitMode ? 2 : 1)) % exercises.length);
+                                    }}
+                                    className="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-1 rounded-xl border-2 border-emerald-800 text-xs"
+                                >
+                                    Bài tiếp theo ➡️
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // =========================================================
+        // 7D. ĐẤU TRƯỜNG CHIA ĐÔI 2 HỌC SINH (TÌM CHIẾU & GIẢI CỨU VUA)
+        // =========================================================
+        const TacticalDualArena = ({ mode, heading, categories, onFireworks }) => {
+            const [catIdx, setCatIdx] = useState(0);
+            const [splitMode, setSplitMode] = useState(true);
+            const [exIdx1, setExIdx1] = useState(0);
+            const [exIdx2, setExIdx2] = useState(1);
+            const [solvedMap, setSolvedMap] = useState({});
+            const [starsP1, setStarsP1] = useState(0);
+            const [starsP2, setStarsP2] = useState(0);
+
+            const curCat = categories[catIdx] || categories[0];
+            const exercises = curCat.exercises;
+            const curSolvedList = solvedMap[curCat.id] || Array(exercises.length).fill(false);
+            const totalSolved = curSolvedList.filter(Boolean).length;
+
+            const switchCategory = (newCatIdx) => {
+                SoundFX.click();
+                setCatIdx(newCatIdx);
+                setExIdx1(0);
+                setExIdx2(categories[newCatIdx].exercises.length > 1 ? 1 : 0);
+            };
+
+            const markSolved = (idx) => {
+                setSolvedMap(prev => {
+                    const list = prev[curCat.id] ? [...prev[curCat.id]] : Array(exercises.length).fill(false);
+                    if (list[idx]) return prev;
+                    list[idx] = true;
+                    return { ...prev, [curCat.id]: list };
+                });
+            };
+
+            const nextPairRound = () => {
+                SoundFX.click();
+                if (splitMode) {
+                    const next1 = (exIdx1 + 2) % exercises.length;
+                    const next2 = (next1 + 1) % exercises.length;
+                    setExIdx1(next1);
+                    setExIdx2(next2);
+                } else {
+                    setExIdx1((exIdx1 + 1) % exercises.length);
+                }
+            };
+
+            return (
+                <div className="space-y-2">
+                    <div className="bg-amber-50 rounded-2xl px-3 py-2 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <h2 className="text-sm sm:text-base font-extrabold text-[#7c2d12] mr-1">
+                                {heading}
+                            </h2>
+                            {categories.map((cat, idx) => (
+                                <button
+                                    key={cat.id}
+                                    onClick={() => switchCategory(idx)}
+                                    className={`px-2.5 py-1 rounded-xl font-extrabold text-xs border-2 transition-all ${
+                                        catIdx === idx
+                                            ? 'bg-[#7c2d12] text-amber-100 border-amber-400 scale-[1.03] shadow'
+                                            : 'bg-white text-slate-700 border-amber-300 hover:bg-amber-100'
+                                    }`}
+                                >
+                                    {cat.label}
+                                </button>
+                            ))}
+                            <span className="bg-emerald-100 text-emerald-900 border border-emerald-400 px-2.5 py-0.5 rounded-full text-xs font-extrabold">
+                                Đã giải: {totalSolved}/{exercises.length}
+                            </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                                onClick={() => { SoundFX.click(); setSplitMode(v => !v); }}
+                                className={`btn-3d px-3 py-1 rounded-xl font-extrabold text-xs border-2 transition-all ${
+                                    splitMode
+                                        ? 'bg-indigo-600 text-white border-indigo-900'
+                                        : 'bg-white text-indigo-950 border-indigo-400 hover:bg-indigo-50'
+                                }`}
+                            >
+                                {splitMode ? '👥 Đang chia đôi 2 Học Sinh' : '👤 Đang xem 1 Học Sinh'}
+                            </button>
+
+                            <button
+                                onClick={nextPairRound}
+                                className="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3 py-1 rounded-xl border-2 border-emerald-800 text-xs"
+                            >
+                                {splitMode ? '⏭️ Cặp bài tiếp theo (2 HS)' : '⏭️ Bài tiếp theo'}
+                            </button>
+
+                            <button
+                                onClick={() => {
+                                    SoundFX.click();
+                                    setSolvedMap(prev => ({ ...prev, [curCat.id]: Array(exercises.length).fill(false) }));
+                                    setStarsP1(0);
+                                    setStarsP2(0);
+                                    setExIdx1(0);
+                                    setExIdx2(1);
+                                }}
+                                className="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 font-extrabold text-xs"
+                            >
+                                🔄 Làm lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className={`grid grid-cols-1 ${splitMode ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-3`}>
+                        <SingleTacticalBoardCard
+                            mode={mode}
+                            categoryId={curCat.id}
+                            exercises={exercises}
+                            studentLabel={splitMode ? '🐉 HỌC SINH 1 (BÊN TRÁI)' : '👑 HỌC SINH THỰC HÀNH'}
+                            studentBadgeClass="bg-rose-500 text-white border-rose-800"
+                            cardBorderClass="border-rose-400"
+                            exIdx={exIdx1}
+                            onSelectEx={setExIdx1}
+                            solvedList={curSolvedList}
+                            onMarkSolved={markSolved}
+                            studentStars={starsP1}
+                            onAddStar={() => { setStarsP1(s => s + 1); onFireworks(); }}
+                            isSplitMode={splitMode}
+                        />
+
+                        {splitMode && (
+                            <SingleTacticalBoardCard
+                                mode={mode}
+                                categoryId={curCat.id}
+                                exercises={exercises}
+                                studentLabel="🦈 HỌC SINH 2 (BÊN PHẢI)"
+                                studentBadgeClass="bg-sky-500 text-white border-sky-800"
+                                cardBorderClass="border-sky-400"
+                                exIdx={exIdx2}
+                                onSelectEx={setExIdx2}
+                                solvedList={curSolvedList}
+                                onMarkSolved={markSolved}
+                                studentStars={starsP2}
+                                onAddStar={() => { setStarsP2(s => s + 1); onFireworks(); }}
+                                isSplitMode={splitMode}
+                            />
+                        )}
+                    </div>
+                </div>
+            );
+        };
 
         // =========================================================
         // 8. COMPONENT TRÒ CHƠI 25 BÀI TÍNH CHẤT VUA (NÂNG CAO)
@@ -882,7 +3163,7 @@
                     setBanner({
                         ok: true,
                         title: `✅ Bài ${idx + 1} đã hoàn thành!`,
-                        msg: KING_EXERCISES_25[idx].explain
+                        msg: `Các ô an toàn: ${pre.safe.map(([r,c]) => toSquareCoord(r,c)).join(', ') || 'Không có ô an toàn'}.`
                     });
                 } else {
                     setFoundSafe([]);
@@ -893,81 +3174,40 @@
                 }
             };
 
+            // Chọn/bỏ chọn trước, chỉ chấm khi học sinh nhấn nút kiểm tra.
+            const sameSquare = (a, b) => a[0] === b[0] && a[1] === b[1];
             const handleSquareClick = (r, c) => {
                 if (isCurSolved) return;
                 const [kr, kc] = curEx.kingPos;
-                const isNeighbor = Math.abs(r - kr) <= 1 && Math.abs(c - kc) <= 1 && (r !== kr || c !== kc);
-                const coord = toSquareCoord(r, c);
-
-                if (!isNeighbor) {
-                    SoundFX.click();
-                    setBanner({
-                        ok: null,
-                        title: '👣 Vua chỉ đi được 1 bước sang 8 ô xung quanh!',
-                        msg: `Hãy bấm vào 1 trong 8 ô liền kề xung quanh Vua Trắng (${toSquareCoord(kr, kc)}) nhé!`
-                    });
-                    return;
-                }
-
-                const occ = curEx.pieces[`${r},${c}`];
-                if (occ && occ[0] === 'w') {
-                    SoundFX.error();
-                    setBanner({
-                        ok: false,
-                        title: `⚠️ Ô ${coord} đã có quân đồng đội Trắng đứng!`,
-                        msg: 'Vua không thể đi vào ô đang có quân cùng phe đứng sẵn.'
-                    });
-                    return;
-                }
-
-                const threats = getBlackThreatsOnSquare(curEx.pieces, kr, kc, r, c);
-                if (threats.length > 0) {
-                    SoundFX.error();
-                    const nextBad = badSquares.some(([br, bc]) => br === r && bc === c) ? badSquares : [...badSquares, [r, c]];
-                    setBadSquares(nextBad);
-                    setLaserArrows(threats.map(t => ({ fromR: t.fromR, fromC: t.fromC, toR: r, toC: c, color: '#ef4444' })));
-                    setBanner({
-                        ok: false,
-                        title: `🚫 Ô CẤM (${coord}) — Vua không được đi vào đây!`,
-                        msg: `Lý do: ${threats.map(t => t.reason).join(' và ')}.`
-                    });
-                    return;
-                }
-
-                if (foundSafe.some(([sr, sc]) => sr === r && sc === c)) {
-                    SoundFX.click();
-                    return;
-                }
-
-                const nextFound = [...foundSafe, [r, c]];
-                setFoundSafe(nextFound);
+                if (Math.max(Math.abs(r-kr), Math.abs(c-kc)) !== 1) return;
+                SoundFX.click();
+                setFoundSafe(prev => prev.some(s => sameSquare(s, [r,c]))
+                    ? prev.filter(s => !sameSquare(s, [r,c])) : [...prev, [r,c]]);
+                setBadSquares([]);
                 setLaserArrows([]);
+                setShowAllLaser(false);
                 setHintActive(false);
+                setBanner(null);
+            };
 
-                if (nextFound.length === analysis.safe.length) {
-                    SoundFX.victory();
-                    setShowAllLaser(true);
-                    const nextSolved = [...solvedList];
-                    nextSolved[exIdx] = true;
-                    setSolvedList(nextSolved);
-
-                    setBanner({
-                        ok: true,
-                        title: `🎉 XUẤT SẮC! Tìm đủ ${analysis.safe.length}/${analysis.safe.length} ô an toàn!`,
-                        msg: curEx.explain
-                    });
-
-                    setTimeout(() => {
-                        onTriggerGiftBoxes(curEx.id);
-                    }, 550);
-                } else {
-                    SoundFX.unlock();
-                    setBanner({
-                        ok: true,
-                        title: `✅ Ô ${coord} AN TOÀN! (Đã tìm ${nextFound.length}/${analysis.safe.length} ô)`,
-                        msg: `Tiếp tục soi kỹ để tìm nốt ${analysis.safe.length - nextFound.length} ô an toàn còn lại nhé!`
-                    });
+            const checkResult = () => {
+                if (isCurSolved) return;
+                const wrong = foundSafe.filter(s => !analysis.safe.some(t => sameSquare(s,t)));
+                const missing = analysis.safe.filter(s => !foundSafe.some(t => sameSquare(s,t)));
+                setBadSquares(wrong);
+                setHintActive(false);
+                if (wrong.length || missing.length) {
+                    SoundFX.error();
+                    setBanner({ok:false, title:'💪 Chưa chính xác, thử lại nhé!',
+                        msg:`Con chọn sai ${wrong.length} ô và còn thiếu ${missing.length} ô an toàn. Bấm lại ô đã chọn để bỏ chọn, rồi kiểm tra lần nữa!`});
+                    return;
                 }
+                SoundFX.victory();
+                setShowAllLaser(true);
+                setSolvedList(prev => prev.map((done,i) => i === exIdx ? true : done));
+                setBanner({ok:true, title:`🎉 XUẤT SẮC! Tìm đủ ${analysis.safe.length}/${analysis.safe.length} ô an toàn!`,
+                    msg: `Các ô an toàn: ${analysis.safe.map(([r,c]) => toSquareCoord(r,c)).join(', ') || 'Không có ô an toàn'}.`});
+                onTriggerGiftBoxes(curEx.id);
             };
 
             const hintSquare = hintActive && !isCurSolved
@@ -1049,15 +3289,15 @@
                                                 className={`flex items-center justify-center relative cursor-pointer ${
                                                     isLight ? 'sq-light' : 'sq-dark'
                                                 } ${isKing ? 'sq-selected' : ''} ${
-                                                    isFoundSafe ? 'sq-last-move' : ''
+                                                    isFoundSafe ? (isCurSolved ? 'sq-last-move' : 'sq-selected') : ''
                                                 } ${isBad ? 'sq-forbidden' : ''} ${
                                                     isNeighbor && !isFoundSafe && !isBad && (!code || code[0] === 'b') ? 'sq-neighbor-ring' : ''
                                                 } ${isHint ? 'sq-hint' : ''}`}
                                             >
                                                 {c === 0 && <span className={`absolute top-0.5 left-1 text-[10px] font-extrabold ${isLight ? 'text-[#9a3412]' : 'text-[#fef3c7]'}`}>{8 - r}</span>}
                                                 {r === 7 && <span className={`absolute bottom-0.5 right-1 text-[10px] font-extrabold ${isLight ? 'text-[#9a3412]' : 'text-[#fef3c7]'}`}>{BOARD_FILES[c]}</span>}
-                                                {isFoundSafe && !code && <span className="text-xl sm:text-2xl z-10 bounce-in">✅</span>}
-                                                {isFoundSafe && code && <span className="absolute top-0.5 right-0.5 text-sm z-20 bounce-in">✅</span>}
+                                                {isFoundSafe && !code && <span className="text-xl sm:text-2xl z-10 bounce-in">{isCurSolved ? '✅' : '●'}</span>}
+                                                {isFoundSafe && code && <span className="absolute top-0.5 right-0.5 text-sm z-20 bounce-in">{isCurSolved ? '✅' : '●'}</span>}
                                                 {code && (
                                                     <div className="piece-svg-wrap z-10">
                                                         <ChessPiece type={code[1]} color={code[0]} />
@@ -1072,7 +3312,7 @@
 
                             <div className="flex items-center justify-between w-full max-w-[425px] mt-1.5 text-xs font-bold px-1">
                                 <span className="text-slate-600">
-                                    👆 Bấm chọn các ô quanh Vua ({toSquareCoord(curEx.kingPos[0], curEx.kingPos[1])})
+                                    👆 Bấm chọn hoặc bỏ chọn các ô quanh Vua ({toSquareCoord(curEx.kingPos[0], curEx.kingPos[1])})
                                 </span>
                                 <div className="flex items-center gap-3">
                                     <button
@@ -1105,7 +3345,7 @@
                                     </span>
                                     <div className="flex items-center gap-1.5">
                                         <span className="bg-emerald-100 text-emerald-900 border border-emerald-400 px-2.5 py-0.5 rounded-full text-xs font-black">
-                                            {foundSafe.length}/{analysis.safe.length} ô an toàn
+                                            {isCurSolved ? `${foundSafe.length}/${analysis.safe.length} ô an toàn` : `${foundSafe.length} ô đã chọn`}
                                         </span>
                                         <button
                                             onClick={() => { SoundFX.check(); setHintActive(v => !v); }}
@@ -1128,6 +3368,12 @@
                                 </div>
                             </div>
 
+                            {!isCurSolved && (
+                                <button onClick={checkResult}
+                                    className="btn-3d w-full bg-[#7c2d12] hover:bg-[#9a3412] text-amber-100 font-extrabold px-4 py-2 rounded-xl border-2 border-amber-400 text-sm">
+                                    ✅ Kiểm tra kết quả
+                                </button>
+                            )}
                             {banner && (
                                 <div className={`rounded-2xl p-3 border-2 bounce-in ${
                                     banner.ok === true
@@ -1165,7 +3411,7 @@
                             )}
 
                             <div className="bg-sky-50 rounded-2xl p-2.5 border-2 border-sky-200 text-xs font-bold text-sky-950">
-                                🎁 Giải đúng mỗi thử thách sẽ mở khóa <b>1 trong 6 hộp quà bí mật</b> (trong đó có <b>2 hộp chứa ⭐ Ngôi Sao May Mắn</b>)!
+                                🎁 Giải đúng mỗi thử thách sẽ mở khóa <b>1 trong 6 hộp quà bí mật</b> (trong đó có <b>1 hộp chứa ⭐ Ngôi Sao May Mắn</b>)!
                             </div>
                         </div>
                     </div>
@@ -1176,8 +3422,668 @@
         // =========================================================
         // 9. ỨNG DỤNG CHÍNH (3 TAB: TÌNH HUỐNG MỞ ĐẦU - KIẾN THỨC - TRÒ CHƠI)
         // =========================================================
-        function App() {
+        // Mê cung: quân Đen đứng yên, không ăn quân; chỉ luyện đường đi an toàn.
+        const MAZE_LEVELS = [
+                {
+                        "title": "Thành trì hiểm trở",
+                        "turn": "w",
+                        "start": [
+                                0,
+                                7
+                        ],
+                        "goal": [
+                                2,
+                                7
+                        ],
+                        "pieces": {
+                                "0,2": "bK",
+                                "7,1": "bB",
+                                "0,5": "bN",
+                                "3,7": "bN"
+                        },
+                        "optimal": 11
+                },
+                {
+                        "title": "Đường vòng bí mật",
+                        "turn": "w",
+                        "start": [
+                                4,
+                                5
+                        ],
+                        "goal": [
+                                4,
+                                7
+                        ],
+                        "pieces": {
+                                "7,0": "bK",
+                                "3,5": "bB",
+                                "2,3": "bN",
+                                "4,4": "bN",
+                                "1,0": "bP",
+                                "7,1": "bP"
+                        },
+                        "optimal": 11
+                },
+                {
+                        "title": "Ngõ cụt hoàng gia",
+                        "turn": "w",
+                        "start": [
+                                1,
+                                5
+                        ],
+                        "goal": [
+                                0,
+                                3
+                        ],
+                        "pieces": {
+                                "7,1": "bK",
+                                "6,1": "bB",
+                                "1,4": "bN",
+                                "2,5": "bN",
+                                "2,3": "bP",
+                                "1,7": "bP"
+                        },
+                        "optimal": 11
+                },
+                {
+                        "title": "Bẫy kỵ sĩ",
+                        "turn": "w",
+                        "start": [
+                                0,
+                                0
+                        ],
+                        "goal": [
+                                2,
+                                0
+                        ],
+                        "pieces": {
+                                "2,6": "bK",
+                                "6,5": "bB",
+                                "3,0": "bN",
+                                "0,4": "bN",
+                                "5,6": "bP",
+                                "5,7": "bP"
+                        },
+                        "optimal": 11
+                },
+                {
+                        "title": "Hành lang tử thần",
+                        "turn": "w",
+                        "start": [
+                                7,
+                                2
+                        ],
+                        "goal": [
+                                7,
+                                0
+                        ],
+                        "pieces": {
+                                "5,2": "bK",
+                                "1,7": "bB",
+                                "7,7": "bN",
+                                "1,6": "bN",
+                                "3,3": "bP"
+                        },
+                        "optimal": 12
+                },
+                {
+                        "title": "Tháp canh kép",
+                        "turn": "w",
+                        "start": [
+                                5,
+                                0
+                        ],
+                        "goal": [
+                                7,
+                                2
+                        ],
+                        "pieces": {
+                                "5,2": "bK",
+                                "2,6": "bB",
+                                "4,3": "bN",
+                                "0,1": "bN",
+                                "0,3": "bP"
+                        },
+                        "optimal": 12
+                },
+                {
+                        "title": "Rừng phục kích",
+                        "turn": "w",
+                        "start": [
+                                5,
+                                3
+                        ],
+                        "goal": [
+                                6,
+                                0
+                        ],
+                        "pieces": {
+                                "1,6": "bK",
+                                "3,4": "bB",
+                                "1,3": "bN",
+                                "6,3": "bN",
+                                "6,4": "bP",
+                                "1,4": "bP"
+                        },
+                        "optimal": 13
+                },
+                {
+                        "title": "Cổng thành bí ẩn",
+                        "turn": "w",
+                        "start": [
+                                2,
+                                2
+                        ],
+                        "goal": [
+                                0,
+                                0
+                        ],
+                        "pieces": {
+                                "4,6": "bK",
+                                "0,6": "bB",
+                                "2,3": "bN",
+                                "3,3": "bN",
+                                "6,6": "bP",
+                                "6,2": "bP",
+                                "6,0": "bP"
+                        },
+                        "optimal": 12
+                },
+                {
+                        "title": "Vòng vây chiến binh",
+                        "turn": "w",
+                        "start": [
+                                2,
+                                0
+                        ],
+                        "goal": [
+                                0,
+                                1
+                        ],
+                        "pieces": {
+                                "7,5": "bK",
+                                "7,7": "bQ",
+                                "3,1": "bN",
+                                "4,3": "bN",
+                                "1,0": "bP",
+                                "0,5": "bP"
+                        },
+                        "optimal": 13
+                },
+                {
+                        "title": "Mê cung bóng tối",
+                        "turn": "w",
+                        "start": [
+                                2,
+                                7
+                        ],
+                        "goal": [
+                                4,
+                                7
+                        ],
+                        "pieces": {
+                                "7,3": "bK",
+                                "6,4": "bB",
+                                "3,6": "bN",
+                                "1,4": "bN",
+                                "7,7": "bP",
+                                "2,3": "bP",
+                                "6,2": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Đường thoát mong manh",
+                        "turn": "w",
+                        "start": [
+                                4,
+                                7
+                        ],
+                        "goal": [
+                                7,
+                                5
+                        ],
+                        "pieces": {
+                                "5,5": "bK",
+                                "2,1": "bB",
+                                "5,1": "bN",
+                                "0,3": "bN",
+                                "0,7": "bP",
+                                "2,5": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Thành trì bóng đêm",
+                        "turn": "w",
+                        "start": [
+                                5,
+                                0
+                        ],
+                        "goal": [
+                                7,
+                                3
+                        ],
+                        "pieces": {
+                                "2,3": "bK",
+                                "0,7": "bB",
+                                "7,2": "bN",
+                                "5,7": "bN",
+                                "3,2": "bP",
+                                "6,5": "bP",
+                                "5,3": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Thử thách đại kiện tướng",
+                        "turn": "w",
+                        "start": [
+                                7,
+                                2
+                        ],
+                        "goal": [
+                                7,
+                                5
+                        ],
+                        "pieces": {
+                                "3,4": "bK",
+                                "4,7": "bB",
+                                "4,3": "bN",
+                                "6,1": "bN",
+                                "6,2": "bP",
+                                "3,3": "bP"
+                        },
+                        "optimal": 15
+                },
+                {
+                        "title": "Vương quốc hiểm nguy",
+                        "turn": "w",
+                        "start": [
+                                2,
+                                3
+                        ],
+                        "goal": [
+                                0,
+                                2
+                        ],
+                        "pieces": {
+                                "0,5": "bK",
+                                "3,3": "bB",
+                                "2,4": "bN",
+                                "5,1": "bN",
+                                "1,3": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Kho báu tối thượng",
+                        "turn": "w",
+                        "start": [
+                                1,
+                                4
+                        ],
+                        "goal": [
+                                0,
+                                7
+                        ],
+                        "pieces": {
+                                "2,2": "bK",
+                                "3,3": "bB",
+                                "3,7": "bN",
+                                "5,0": "bN",
+                                "1,3": "bP",
+                                "6,5": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Hồ canh mù sương",
+                        "turn": "w",
+                        "start": [
+                                5,
+                                5
+                        ],
+                        "goal": [
+                                5,
+                                0
+                        ],
+                        "pieces": {
+                                "6,2": "bK",
+                                "5,4": "bB",
+                                "4,6": "bN",
+                                "3,0": "bN",
+                                "2,1": "bP",
+                                "2,7": "bP",
+                                "3,5": "bP"
+                        },
+                        "optimal": 14
+                },
+                {
+                        "title": "Mê trận quân hộ vệ",
+                        "turn": "w",
+                        "start": [
+                                1,
+                                6
+                        ],
+                        "goal": [
+                                7,
+                                1
+                        ],
+                        "pieces": {
+                                "3,5": "bK",
+                                "6,5": "bQ",
+                                "3,4": "bN",
+                                "6,1": "bP",
+                                "2,4": "bP"
+                        },
+                        "optimal": 11
+                },
+                {
+                        "title": "Đường hầm bí mật",
+                        "turn": "w",
+                        "start": [
+                                0,
+                                2
+                        ],
+                        "goal": [
+                                1,
+                                6
+                        ],
+                        "pieces": {
+                                "0,4": "bK",
+                                "0,6": "bB",
+                                "5,0": "bN",
+                                "7,2": "bN",
+                                "2,3": "bP",
+                                "3,4": "bP",
+                                "3,3": "bP"
+                        },
+                        "optimal": 12
+                },
+                {
+                        "title": "Khúc quanh tử thần",
+                        "turn": "w",
+                        "start": [
+                                0,
+                                6
+                        ],
+                        "goal": [
+                                5,
+                                6
+                        ],
+                        "pieces": {
+                                "2,4": "bK",
+                                "5,1": "bB",
+                                "4,7": "bR",
+                                "4,2": "bN",
+                                "6,6": "bP"
+                        },
+                        "optimal": 12
+                },
+                {
+                        "title": "Kho báu vương miện",
+                        "turn": "w",
+                        "start": [
+                                0,
+                                7
+                        ],
+                        "goal": [
+                                0,
+                                1
+                        ],
+                        "pieces": {
+                                "0,4": "bK",
+                                "0,2": "bB",
+                                "0,6": "bN",
+                                "3,5": "bN",
+                                "1,4": "bP",
+                                "2,4": "bP",
+                                "6,5": "bP"
+                        },
+                        "optimal": 11
+                }
+        ];
+
+        const mazeKey = p => p.join(',');
+        function mazeSafe(level, from, to) {
+            return !level.pieces[mazeKey(to)] && getBlackThreatsOnSquare(level.pieces, ...from, ...to).length === 0;
+        }
+        function mazePath(level, start) {
+            const queue = [[start]], seen = new Set([mazeKey(start)]);
+            for (let i = 0; i < queue.length; i++) {
+                const path = queue[i], p = path[path.length-1];
+                if (mazeKey(p) === mazeKey(level.goal)) return path;
+                for (let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) {
+                    const n=[p[0]+dr,p[1]+dc], k=mazeKey(n);
+                    if ((!dr&&!dc)||n.some(x=>x<0||x>7)||seen.has(k)||!mazeSafe(level,p,n)) continue;
+                    seen.add(k); queue.push([...path,n]);
+                }
+            }
+            return [];
+        }
+
+
+        // Âm thanh tổng hợp riêng cho từng phần thưởng; dùng chung công tắc âm thanh.
+        function playMazeReward(item) {
+            const tone = (f,t,d,delay,v=.13) => SoundFX.tone(f,t,d,delay,v);
+            if (item.hasStar) {
+                [523.25,659.25,783.99,1046.5,1318.51,1567.98].forEach((f,i)=>tone(f,'triangle',.34,i*.10,.19));
+                [1046.5,1318.51,1567.98].forEach(f=>tone(f,'sine',.7,.70,.10));
+            } else if (item.icon === '👏') {
+                for(let i=0;i<7;i++) { tone(180+i*32,'triangle',.065,i*.095,.13); tone(850+i*45,'square',.035,i*.095,.035); }
+            } else if (item.icon === '🏅') {
+                [392,523.25,659.25,783.99].forEach((f,i)=>tone(f,'triangle',.24,i*.14,.13));
+            } else if (item.icon === '🍀') {
+                [784,1046.5,880,1174.66].forEach((f,i)=>tone(f,'sine',.20,i*.13,.12));
+            } else {
+                [330,440,587.33,784,987.77].forEach((f,i)=>tone(f,'sine',.14,i*.08,.11));
+            }
+        }
+        function MazeRewardCelebration({item}) {
+            const theme = item.hasStar ? {icons:['⭐','✨','🌟'],title:'PHẦN THƯỞNG CAO NHẤT — +1 SAO!',cls:'reward-star text-amber-900'} : ({
+                '👏':{icons:['👏','🎉'],title:'Cả lớp cùng vỗ tay nào!',cls:'bg-orange-50 border-orange-300 text-orange-900'},
+                '🏅':{icons:['🏅','🎊'],title:'Huy hiệu dũng cảm!',cls:'bg-sky-50 border-sky-300 text-sky-900'},
+                '🍀':{icons:['🍀','✨'],title:'May mắn đến rồi!',cls:'bg-emerald-50 border-emerald-300 text-emerald-900'},
+                '🎈':{icons:['🎈','🎊'],title:'Bóng bay chúc mừng!',cls:'bg-pink-50 border-pink-300 text-pink-900'}
+            }[item.icon]);
+            return <div role="status" className={`maze-reward-stage mt-3 rounded-xl border-2 p-3 font-bold ${theme.cls}`}>
+                {Array.from({length:item.hasStar?24:12},(_,i)=>{const a=i*2*Math.PI/(item.hasStar?24:12);return <span aria-hidden="true" key={i} className="maze-reward-particle" style={{'--x':`${Math.cos(a)*(95+i%3*30)}px`,'--y':`${Math.sin(a)*68}px`,'--rot':`${i*37}deg`,'--delay':`${i%4*.09}s`}}>{theme.icons[i%theme.icons.length]}</span>})}
+                <span aria-hidden="true" className="reward-main">{item.icon}</span>
+                <div className="font-black text-lg">{theme.title}</div>
+                <div className="text-sm">{item.hasStar?'Tuyệt vời! Con đã mở được hộp quà quý nhất!':item.desc.replace(/\s*\(Hộp này không có sao\)/g,'')}</div>
+            </div>;
+        }
+
+function RoyalMaze({onFireworks}) {
+    const LEVEL_COUNT = MAZE_LEVELS.length;
+    const moverName = turn => turn === 'b' ? 'Vua Đen' : 'Vua Trắng';
+    const [idx,setIdx]=useState(0);
+    const [pos,setPos]=useState(MAZE_LEVELS[0].start);
+    const [trail,setTrail]=useState([MAZE_LEVELS[0].start]);
+    const [moves,setMoves]=useState(0);
+    const [lives,setLives]=useState(3);
+    const [bad,setBad]=useState(null);
+    const [recovering,setRecovering]=useState(false);
+    const [best,setBest]=useState({});
+    const [bonusStars,setBonusStars]=useState({});
+    const [giftBoxes,setGiftBoxes]=useState(null);
+    const [pickedGiftIdx,setPickedGiftIdx]=useState(null);
+    const [msg,setMsg]=useState('Bấm ô bên cạnh Vua để tiến đến kho báu!');
+    const level=MAZE_LEVELS[idx];
+    const mover = moverName(level.turn || 'w');
+    const won=mazeKey(pos)===mazeKey(level.goal);
+    const ended=won||lives===0;
+    const totalBaseStars = Object.values(best).reduce((a,b)=>a+b,0);
+    const totalBonusStars = Object.values(bonusStars).reduce((a,b)=>a+b,0);
+    const totalStars = totalBaseStars + totalBonusStars;
+    const completed = Object.keys(best).length;
+
+    const reset=(i=idx)=>{
+        SoundFX.click();
+        setIdx(i);
+        setPos(MAZE_LEVELS[i].start);
+        setTrail([MAZE_LEVELS[i].start]);
+        setMoves(0);
+        setLives(3);
+        setBad(null);
+        setRecovering(false);
+        setGiftBoxes(null);
+        setPickedGiftIdx(null);
+        setMsg('Bấm ô bên cạnh Vua để tiến đến kho báu!');
+    };
+
+    const clickGift = (giftIdx) => {
+        if (!won || !giftBoxes || pickedGiftIdx !== null) return;
+        SoundFX.click();
+        setPickedGiftIdx(giftIdx);
+        const chosen = giftBoxes[giftIdx];
+        playMazeReward(chosen);
+        if (chosen.hasStar) onFireworks();
+        if (chosen.hasStar) {
+            setBonusStars(old => ({...old, [idx]: 1}));
+        } else if (!(idx in bonusStars)) {
+            setBonusStars(old => ({...old, [idx]: 0}));
+        }
+    };
+
+    const click=(r,c)=>{
+        if(ended || recovering) return;
+        const n=[r,c], k=mazeKey(n), d=Math.max(Math.abs(r-pos[0]),Math.abs(c-pos[1]));
+        if(d===0) return;
+        if(d!==1){
+            setMsg(`👑 ${mover} chỉ được đi đúng 1 ô mỗi lượt.`);
+            return;
+        }
+        if(!mazeSafe(level,pos,n)){
+            const remaining = Math.max(0, lives-1);
+            SoundFX.error();
+            setBad(k);
+            setLives(remaining);
+            setRecovering(true);
+            setMsg(remaining === 0
+                ? `❌ ${toSquareCoord(r,c)} không an toàn. ${mover} quay về ${toSquareCoord(...level.start)} và đã hết lượt thử!`
+                : `❌ ${toSquareCoord(r,c)} không an toàn. ${mover} phải quay về ${toSquareCoord(...level.start)} để đi lại từ đầu!`);
+            window.setTimeout(()=>{
+                setPos(level.start);
+                setTrail([level.start]);
+                setMoves(0);
+                setBad(null);
+                setRecovering(false);
+            }, 850);
+            return;
+        }
+        SoundFX.move();
+        setBad(null);
+        setPos(n);
+        setTrail(old => [...old, n]);
+        setMoves(moves+1);
+        if(k===mazeKey(level.goal)){
+            const stars=lives===3&&moves+1===level.optimal?3:lives>=2?2:1;
+            setBest(old=>({...old,[idx]:Math.max(old[idx]||0,stars)}));
+            setGiftBoxes(generateSixGiftBoxes());
+            setPickedGiftIdx(null);
+            setMsg(`🎉 ${mover} đã đến kho báu tại ${toSquareCoord(r,c)}! Con được ${stars} sao thành tích.`);
+            SoundFX.victory();
+            onFireworks();
+        } else {
+            setMsg(`📍 ${mover} đang đứng ở ${toSquareCoord(r,c)}. Hãy tiếp tục tìm đường an toàn!`);
+        }
+    };
+
+    const btn='btn-3d px-3 py-2 rounded-xl border-2 border-amber-400 font-extrabold text-sm';
+    const stepMap = {};
+    trail.forEach((p,i)=>{ stepMap[mazeKey(p)] = i; });
+    const boxStyles = [
+        'from-pink-300 to-rose-400 border-rose-500',
+        'from-amber-200 to-orange-300 border-orange-400',
+        'from-sky-200 to-cyan-300 border-cyan-400',
+        'from-lime-200 to-emerald-300 border-emerald-400',
+        'from-violet-200 to-fuchsia-300 border-fuchsia-400',
+        'from-yellow-200 to-amber-300 border-amber-500'
+    ];
+
+    return <section className="bg-white/95 rounded-3xl p-3 shadow-xl border-4 border-amber-400 bounce-in">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 className="text-xl font-extrabold text-[#7c2d12]">🏰 Mê Cung Hoàng Gia – Nâng cao</h2>
+            <span className="font-black text-amber-800">⭐ {totalStars} sao · 🎁 +{totalBonusStars} sao quà · {completed}/{LEVEL_COUNT} màn</span>
+        </div>
+        <div className="flex flex-wrap gap-1 mb-2">
+            {MAZE_LEVELS.map((l,i)=><button key={i} onClick={()=>reset(i)} title={l.title} className={`btn-3d rounded-lg border-2 px-2.5 py-1 font-black text-sm ${idx===i?'bg-[#7c2d12] text-white border-amber-400':best[i]?'bg-emerald-100 text-emerald-800 border-emerald-400':'bg-amber-50 text-amber-900 border-amber-300'}`}>{i+1}{best[i]?' ✓':''}</button>)}
+        </div>
+        <div className="maze-layout">
+            <div className={`chess-board-grid maze-board ${won?'board-glow-green':bad?'board-glow-red':''}`}>
+                {Array.from({length:64},(_,i)=>{
+                    const r=Math.floor(i/8),c=i%8,k=`${r},${c}`,light=(r+c)%2===0;
+                    const code=k===mazeKey(pos)? `${level.turn || 'w'}K` : level.pieces[k];
+                    const goal=k===mazeKey(level.goal);
+                    const visited = stepMap[k] !== undefined;
+                    const current = k === mazeKey(pos);
+                    return <button key={i} type="button" aria-label={toSquareCoord(r,c)+(goal?' kho báu':'')} onClick={()=>click(r,c)} className={`relative flex items-center justify-center ${light?'sq-light':'sq-dark'} ${bad===k?'sq-forbidden':''} ${goal?'maze-goal':''} ${visited && !current ? 'maze-trail' : ''} ${current ? 'maze-current' : ''}`}>
+                        {c===0&&<span className="absolute top-0.5 left-1 maze-coordinate">{8-r}</span>}
+                        {r===7&&<span className="absolute bottom-0.5 right-1 maze-coordinate">{'abcdefgh'[c]}</span>}
+                        {visited && stepMap[k] > 0 && !current && <span className="maze-step-badge">{stepMap[k]}</span>}
+                        {goal&&!code&&<span className="maze-treasure">🏆</span>}
+                        {code&&<div className="piece-svg-wrap z-10"><ChessPiece type={code[1]} color={code[0]}/></div>}
+                    </button>;
+                })}
+            </div>
+            <div className="maze-panel space-y-3">
+                <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                    <span className="text-xs font-black text-amber-800">CẤP {Math.floor(idx/4)+1} · MÀN {idx+1}/{LEVEL_COUNT}</span>
+                    <h3 className="text-2xl text-[#7c2d12] font-extrabold">{level.title}</h3>
+                    <p className="font-bold text-sm">Bên đi: <b>{mover}</b>. Đưa {mover.toLowerCase()} đến 🏆 {toSquareCoord(...level.goal)}. Quân Đen đứng yên; không ăn quân; không bước vào ô bị kiểm soát.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-center font-black">
+                    <div className="bg-rose-50 rounded-xl p-2 border border-rose-200"><div className="text-sm">Lượt thử còn lại</div><div className="text-2xl">{'❤️'.repeat(lives)}{'🤍'.repeat(3-lives)}</div></div>
+                    <div className="bg-amber-50 rounded-xl p-2 border border-amber-200"><div className="text-sm">Nước đã đi</div><div className="text-2xl text-amber-800">{moves}</div></div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-center font-black">
+                    <div className="bg-sky-50 rounded-xl p-2 border border-sky-200"><div className="text-sm">Ô hiện tại</div><div className="text-2xl text-sky-900">{toSquareCoord(...pos)}</div></div>
+                    <div className="bg-emerald-50 rounded-xl p-2 border border-emerald-200"><div className="text-sm">Vệt đường đi</div><div className="text-2xl text-emerald-800">{trail.length-1} bước</div></div>
+                </div>
+                <div role="status" className={`rounded-xl border-2 p-3 font-extrabold ${won?'bg-emerald-50 border-emerald-400 text-emerald-800':bad?'bg-rose-50 border-rose-300 text-rose-800':'bg-sky-50 border-sky-200 text-sky-900'}`}>{msg}</div>
+                <div className="text-sm font-bold text-slate-600">🎯 Đi tối ưu khoảng {level.optimal} nước để đạt 3 sao thành tích. Nếu bấm vào ô sai, {mover.toLowerCase()} sẽ quay về ô xuất phát.</div>
+                <div className="flex flex-wrap gap-2">
+                    <button onClick={()=>reset()} className={`${btn} bg-white text-[#7c2d12]`}>↺ Chơi lại</button>
+                    <button disabled={idx===0} onClick={()=>reset(idx-1)} className={`${btn} bg-white text-[#7c2d12] disabled:opacity-40`}>◀ Trước</button>
+                    <button disabled={idx===LEVEL_COUNT-1} onClick={()=>reset(idx+1)} className={`${btn} bg-[#7c2d12] text-amber-100 disabled:opacity-40`}>Tiếp theo ▶</button>
+                </div>
+                {won && giftBoxes && (
+                    <div role="dialog" aria-modal="true" aria-label="Hộp quà mê cung" className="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-[95] flex items-center justify-center p-4">
+                    <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] overflow-y-auto p-5 border-4 border-amber-400 shadow-2xl text-center bounce-in">
+                        <span className="inline-block bg-[#7c2d12] text-amber-200 px-4 py-1 rounded-full text-sm font-black border-2 border-amber-400 mb-2">🎉 CHÚC MỪNG HOÀN THÀNH MÀN {idx+1}</span>
+                        <div className="font-extrabold text-[#7c2d12] text-2xl">🎁 Mở 1 trong 6 hộp quà bí mật!</div>
+                        <div className="text-sm font-bold text-slate-700 mb-2">Có <b className="text-amber-700">1 hộp chứa ⭐ +1 sao</b> và <b>5 hộp quà khích lệ</b>.</div>
+                        <div className="grid grid-cols-3 gap-3 my-4">
+                            {giftBoxes.map((item, giftIdx) => {
+                                const opened = pickedGiftIdx !== null;
+                                const reveal = pickedGiftIdx === giftIdx;
+                                return (
+                                    <button key={giftIdx} type="button" onClick={() => clickGift(giftIdx)} disabled={opened} className={`btn-3d min-h-[104px] rounded-2xl border-2 font-black text-sm flex flex-col items-center justify-center px-2 text-center transition-all ${reveal ? (item.hasStar ? 'maze-reward-selected bg-amber-100 border-yellow-500 text-amber-900 shadow-lg' : 'maze-reward-selected bg-white border-amber-500 text-slate-800') : opened ? 'bg-slate-100 border-slate-200 text-slate-400' : `bg-gradient-to-b ${boxStyles[giftIdx]} gift-wobble cursor-pointer`}`}>
+                                        <div className="text-3xl">{opened ? item.icon : '🎁'}</div>
+                                        <div>{opened ? (item.hasStar ? '+1 ⭐ Ngôi Sao' : 'Quà khích lệ') : `Hộp ${giftIdx+1}`} </div>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        {pickedGiftIdx !== null && <MazeRewardCelebration key={`${idx}-${pickedGiftIdx}`} item={giftBoxes[pickedGiftIdx]}/>}
+                        <div className="flex flex-wrap justify-center gap-3 mt-4">
+                            <button onClick={()=>{SoundFX.click();setGiftBoxes(null);}} className={`${btn} bg-slate-100 text-slate-900`}>Xem lại bàn cờ</button>
+                            <button disabled={idx===LEVEL_COUNT-1} onClick={()=>reset(idx+1)} className={`${btn} bg-emerald-600 text-white disabled:opacity-40`}>Bài tiếp theo ➡️</button>
+                        </div>
+                    </div>
+                    </div>
+                )}
+            </div>
+        </div>
+    </section>;
+}
+
+function App() {
+
             const [activeTab, setActiveTab] = useState('problem');
+            const mainScrollRef = useRef(null);
             const [navCollapsed, setNavCollapsed] = useState(false);
             const [soundOn, setSoundOn] = useState(true);
             const canvasRef = useRef(null);
@@ -1398,6 +4304,9 @@
             // STATE TAB 2: KIẾN THỨC TRỌNG TÂM
             // ---------------------------------------------------------
             const [lessonSec, setLessonSec] = useState('tc1');
+            React.useLayoutEffect(() => {
+                if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
+            }, [activeTab, lessonSec]);
             const [demoMoved, setDemoMoved] = useState(false);
             const [demoMsg, setDemoMsg] = useState(null);
             const [checkmateSample, setCheckmateSample] = useState(0);
@@ -1506,12 +4415,15 @@
                                     {[
                                         { id: 'problem', label: '1. Tình Huống Mở Đầu' },
                                         { id: 'knowledge', label: '2. Kiến Thức Trọng Tâm' },
-                                        { id: 'game', label: '3. Thực Hành Nâng Cao (25 Bài)' }
+                                        { id: 'game', label: '3. Tính Chất Vua (25 Bài)' },
+                                        { id: 'find_check', label: '4. Tìm Nước Chiếu (24 Bài)' },
+                                        { id: 'rescue_king', label: '5. Giải Cứu Vua (72 Bài)' },
+                                        { id: 'maze', label: '6. 🏰 Mê Cung (20 Bài)' }
                                     ].map(tab => (
                                         <button
                                             key={tab.id}
                                             onClick={() => { SoundFX.click(); setActiveTab(tab.id); }}
-                                            className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all shrink-0 ${
+                                            className={`px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all shrink-0 ${
                                                 activeTab === tab.id
                                                     ? 'bg-[#fef3c7] text-[#7c2d12] shadow-sm scale-[1.02]'
                                                     : 'bg-[#9a3412] text-amber-100 hover:bg-[#b45309]'
@@ -1547,7 +4459,10 @@
                                     <span className="text-white">
                                         {activeTab === 'problem' && '1. Tình Huống Mở Đầu'}
                                         {activeTab === 'knowledge' && '2. Kiến Thức Trọng Tâm'}
-                                        {activeTab === 'game' && '3. Thực Hành Nâng Cao (25 Bài)'}
+                                        {activeTab === 'game' && '3. Tính Chất Vua (25 Bài)'}
+                                        {activeTab === 'find_check' && '4. Tìm Nước Chiếu (24 Bài)'}
+                                        {activeTab === 'rescue_king' && '5. Giải Cứu Vua: Ăn - Che - Chạy (72 Bài)'}
+                                        {activeTab === 'maze' && '6. Mê Cung Hoàng Gia (20 Bài)'}
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2">
@@ -1568,8 +4483,8 @@
                     {/* ================================================= */}
                     {/* NỘI DUNG CHÍNH                                    */}
                     {/* ================================================= */}
-                    <main className="flex-1 overflow-y-auto px-3 py-2 flex flex-col justify-center">
-                        <div className="max-w-7xl w-full mx-auto">
+                    <main ref={mainScrollRef} className={`flex-1 min-h-0 overflow-y-auto px-3 py-2 flex flex-col ${['find_check', 'rescue_king', 'maze'].includes(activeTab) ? 'tactical-main justify-start' : activeTab === 'knowledge' ? 'knowledge-scroll justify-start' : 'justify-center'}`}>
+                        <div className={`w-full mx-auto ${['find_check', 'rescue_king', 'maze'].includes(activeTab) ? '' : 'max-w-7xl'}`}>
 
                             {/* ============================================= */}
                             {/* TAB 1: TÌNH HUỐNG MỞ ĐẦU (4 TÌNH HUỐNG)       */}
@@ -1602,8 +4517,9 @@
                                             </div>
                                         </div>
 
-                                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3 items-center">
-                                            <div className="lg:col-span-6 flex flex-col items-center">
+                                        <div className="focus-lesson mt-3">
+                                            <h3 className="lesson-headline">{['Không được đối mặt với vua đối phương','Không đi vua vào ô mà đối phương đang kiểm soát','Khi Vua bị chiếu, phải tìm cách bảo vệ Vua','Chiếu hết — Vua không còn cách thoát'][probIdx]}</h3>
+                                            <div className="flex flex-col items-center">
                                                 {renderStaticBoard({
                                                     pieces: probBoard,
                                                     checkKing: sc.checkKing,
@@ -1613,7 +4529,7 @@
                                                     onSquareClick: onProbSquareClick,
                                                     glowClass: probFeedback ? (probFeedback.ok ? 'board-glow-green' : 'board-glow-red') : ''
                                                 })}
-                                                <div className="flex items-center justify-between w-full max-w-[425px] mt-1.5 text-xs font-bold px-1">
+                                                <div className="flex items-center justify-between w-full max-w-[760px] mt-1.5 text-xs font-bold px-1">
                                                     <span className="text-slate-600">
                                                         {sc.isCheckmateDemo ? '👆 Bấm vào các ô f8, h8, h7 quanh Vua Đen!' : '👆 Bấm chọn quân Trắng rồi bấm ô muốn đi!'}
                                                     </span>
@@ -1623,13 +4539,7 @@
                                                 </div>
                                             </div>
 
-                                            <div className="lg:col-span-6 space-y-3">
-                                                <div className="bg-amber-50 rounded-2xl p-4 border-2 border-amber-300">
-                                                    <span className="inline-block bg-amber-400 text-amber-950 font-black px-3 py-0.5 rounded-full text-xs mb-1.5">
-                                                        {sc.badge}
-                                                    </span>
-                                                    <p className="text-slate-800 font-bold text-sm leading-relaxed">{sc.story}</p>
-                                                </div>
+                                            <div className="lesson-feedback">
 
                                                 {probFeedback && (
                                                     <div className={`rounded-2xl p-3.5 border-2 bounce-in ${
@@ -1669,7 +4579,7 @@
                             {/* ============================================= */}
                             {activeTab === 'knowledge' && (
                                 <section className="bg-white/95 rounded-3xl p-3.5 sm:p-4 shadow-xl border-4 border-amber-400 bounce-in">
-                                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-amber-100">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-amber-100 knowledge-toolbar">
                                         <div>
                                             <h2 className="text-base sm:text-xl font-extrabold text-[#7c2d12]">📘 Kiến Thức Trọng Tâm</h2>
                                             <p className="text-slate-600 font-semibold text-xs">Bấm chọn từng mục kiến thức và thực hành trực tiếp trên bàn cờ minh họa!</p>
@@ -1698,8 +4608,9 @@
 
                                     {/* MỤC 1: TÍNH CHẤT 1 */}
                                     {lessonSec === 'tc1' && (
-                                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3 items-center">
-                                            <div className="lg:col-span-6 flex flex-col items-center">
+                                        <div className="focus-lesson mt-3">
+                                            <h3 className="lesson-headline">Không được đối mặt với vua đối phương</h3>
+                                            <div className="flex flex-col items-center">
                                                 {renderStaticBoard({
                                                     pieces: demoMoved ? { '5,3': 'wK', '2,3': 'bK' } : { '4,3': 'wK', '2,3': 'bK' },
                                                     crosses: [[3, 2], [3, 3], [3, 4]],
@@ -1720,17 +4631,7 @@
                                                     }
                                                 })}
                                             </div>
-                                            <div className="lg:col-span-6 space-y-3">
-                                                <div className="bg-amber-50 rounded-2xl p-4 border-2 border-amber-300 space-y-2">
-                                                    <span className="bg-amber-400 text-amber-950 font-black px-3 py-0.5 rounded-full text-xs">Tính chất riêng 1</span>
-                                                    <h3 className="text-lg font-extrabold text-[#7c2d12]">Không bao giờ dùng Vua bắt Vua!</h3>
-                                                    <p className="text-sm font-bold text-slate-700 leading-relaxed">
-                                                        • Hai quân Vua ở hai phe <b>không bao giờ được đứng sát cạnh nhau</b> (luôn phải cách nhau ít nhất 1 ô trống theo hàng ngang, cột dọc hoặc đường chéo).
-                                                    </p>
-                                                    <p className="text-xs font-extrabold text-amber-900 bg-white p-2.5 rounded-xl border border-amber-200">
-                                                        👆 Thử bấm vào các ô quanh Vua Trắng d4 trên bàn cờ để kiểm tra ô cấm (dấu X đỏ) và ô an toàn!
-                                                    </p>
-                                                </div>
+                                            <div className="lesson-feedback">
                                                 {demoMsg && (
                                                     <div className={`p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm bounce-in ${demoMsg.ok ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900'}`}>
                                                         {demoMsg.text}
@@ -1742,8 +4643,9 @@
 
                                     {/* MỤC 2: TÍNH CHẤT 2 */}
                                     {lessonSec === 'tc2' && (
-                                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3 items-center">
-                                            <div className="lg:col-span-6 flex flex-col items-center">
+                                        <div className="focus-lesson mt-3">
+                                            <h3 className="lesson-headline">Không đi vua vào ô mà đối phương đang kiểm soát</h3>
+                                            <div className="flex flex-col items-center">
                                                 {renderStaticBoard({
                                                     pieces: demoMoved
                                                         ? { '0,4': 'bK', '0,3': 'bR', '2,1': 'bB', '7,5': 'wK' }
@@ -1768,17 +4670,7 @@
                                                     }
                                                 })}
                                             </div>
-                                            <div className="lg:col-span-6 space-y-3">
-                                                <div className="bg-amber-50 rounded-2xl p-4 border-2 border-amber-300 space-y-2">
-                                                    <span className="bg-amber-400 text-amber-950 font-black px-3 py-0.5 rounded-full text-xs">Tính chất riêng 2</span>
-                                                    <h3 className="text-lg font-extrabold text-[#7c2d12]">Không đi Vua vào ô đang bị đối phương kiểm soát!</h3>
-                                                    <p className="text-sm font-bold text-slate-700 leading-relaxed">
-                                                        • Vua không được phép tự bước vào ô đang nằm trong tầm tấn công (tia chiếu) của bất kỳ quân đối phương nào (kể cả quân đó đang đứng yên từ xa).
-                                                    </p>
-                                                    <p className="text-xs font-extrabold text-amber-900 bg-white p-2.5 rounded-xl border border-amber-200">
-                                                        👆 Bấm vào các ô quanh Vua Trắng e2 (như e1, f1, f3) để đưa Vua thoát khỏi tia laser đỏ!
-                                                    </p>
-                                                </div>
+                                            <div className="lesson-feedback">
                                                 {demoMsg && (
                                                     <div className={`p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm bounce-in ${demoMsg.ok ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900'}`}>
                                                         {demoMsg.text}
@@ -1790,12 +4682,8 @@
 
                                     {/* MỤC 3: CHIẾU (+) & THẦN CHÚ ĂN - CHE - CHẠY */}
                                     {lessonSec === 'tc3' && (
-                                        <div className="mt-3 space-y-2.5">
-                                            <div className="bg-amber-50 rounded-2xl px-4 py-2 border-2 border-amber-300 text-center">
-                                                <span className="text-xs sm:text-sm font-extrabold text-[#7c2d12]">
-                                                    ⚡ <b>CHIẾU (+)</b> là nước tấn công trực tiếp vào Vua đối phương. Khi bị chiếu, BẮT BUỘC phải cứu Vua bằng 1 trong 3 cách: <b>🗡️ ĂN — 🛡️ CHE — 🏃 CHẠY</b>!
-                                                </span>
-                                            </div>
+                                        <div className="mt-3 space-y-2.5 focus-triple">
+                                            <h3 className="lesson-headline">Khi Vua bị chiếu, phải tìm cách bảo vệ Vua</h3>
                                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                                 <div className="bg-emerald-50 rounded-2xl p-2.5 border-2 border-emerald-300 text-center">
                                                     <div className="font-black text-xs sm:text-sm text-emerald-900 mb-1">1️⃣ ĂN quân đang chiếu</div>
@@ -1879,8 +4767,9 @@
                                         ];
                                         const curS = samples[checkmateSample];
                                         return (
-                                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3 items-center">
-                                                <div className="lg:col-span-6 flex flex-col items-center">
+                                            <div className="focus-lesson mt-3">
+                                                <h3 className="lesson-headline">Chiếu hết — Không thể Ăn, Che hoặc Chạy</h3>
+                                                <div className="flex flex-col items-center">
                                                     {renderStaticBoard({
                                                         pieces: curS.pieces,
                                                         checkKing: curS.checkKing,
@@ -1895,7 +4784,7 @@
                                                         }
                                                     })}
                                                 </div>
-                                                <div className="lg:col-span-6 space-y-3">
+                                                <div className="lesson-feedback space-y-2">
                                                     <div className="flex flex-wrap gap-1.5">
                                                         {samples.map((s, i) => (
                                                             <button
@@ -1908,13 +4797,6 @@
                                                                 {s.title}
                                                             </button>
                                                         ))}
-                                                    </div>
-                                                    <div className="bg-rose-50 rounded-2xl p-4 border-2 border-rose-300 space-y-2">
-                                                        <span className="bg-rose-600 text-white font-black px-3 py-0.5 rounded-full text-xs">Chiếu Hết / Chiếu Bí (#)</span>
-                                                        <h3 className="text-lg font-extrabold text-rose-950">Bị Chiếu + Hết Đường Ăn, Che, Chạy = THUA NGAY!</h3>
-                                                        <p className="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed">
-                                                            Khi Vua bị chiếu mà <b>không thể Ăn quân chiếu</b>, <b>không thể Che đường chiếu</b> và <b>không còn ô an toàn để Chạy</b> thì ván cờ kết thúc ngay lập tức!
-                                                        </p>
                                                     </div>
                                                     <div className="bg-amber-50 rounded-2xl p-3 border-2 border-amber-300 text-xs sm:text-sm font-extrabold text-[#7c2d12]">
                                                         {cmInspectMsg}
@@ -1945,6 +4827,41 @@
                                     />
                                 </section>
                             )}
+
+                            {/* ============================================= */}
+                            {/* TAB 4: TÌM NƯỚC CHIẾU (24 BÀI THEO PDF) */}
+                            {/* ============================================= */}
+                            {activeTab === 'find_check' && (
+                                <section className="bg-white/95 rounded-3xl p-2.5 sm:p-3.5 shadow-xl border-4 border-amber-400 bounce-in">
+                                    <TacticalDualArena
+                                        mode="find_check"
+                                        heading="⚡ Tìm Nước Chiếu (+):"
+                                        categories={[
+                                            { id: 'ws_check_24', label: '📄 Phiếu Bài Tập (24 Bài)', exercises: WORKSHEET_CHECK_24 }
+                                        ]}
+                                        onFireworks={launchFireworks}
+                                    />
+                                </section>
+                            )}
+
+                            {/* ============================================= */}
+                            {/* TAB 5: GIẢI CỨU VUA 72 BÀI (ĂN - CHE - CHẠY)  */}
+                            {/* ============================================= */}
+                            {activeTab === 'rescue_king' && (
+                                <section className="bg-white/95 rounded-3xl p-2.5 sm:p-3.5 shadow-xl border-4 border-amber-400 bounce-in">
+                                    <TacticalDualArena
+                                        mode="rescue_king"
+                                        heading="🛡️ Giải Cứu Vua:"
+                                        categories={[
+                                            { id: 'capture', label: '🗡️ 1. Ăn Quân Chiếu (24 Bài)', exercises: RESCUE_CAPTURE_24 },
+                                            { id: 'block', label: '🛡️ 2. Che Đường Chiếu (24 Bài)', exercises: RESCUE_BLOCK_24 },
+                                            { id: 'run', label: '🏃 3. Chạy Vua An Toàn (24 Bài)', exercises: RESCUE_RUN_24 }
+                                        ]}
+                                        onFireworks={launchFireworks}
+                                    />
+                                </section>
+                            )}
+                            <div style={{display: activeTab === 'maze' ? 'block' : 'none'}}><RoyalMaze onFireworks={launchFireworks}/></div>
                         </div>
                     </main>
 
@@ -1970,7 +4887,7 @@
                                     </span>
                                     <h3 className="text-xl sm:text-2xl font-extrabold text-[#7c2d12]">🎁 Chọn 1 Trong 6 Hộp Quà Bí Mật!</h3>
                                     <p className="text-xs font-bold text-slate-600 mt-0.5">
-                                        Trong 6 hộp quà có <b className="text-amber-700">2 hộp chứa ⭐ Ngôi Sao May Mắn</b> và <b className="text-slate-700">4 hộp quà khích lệ</b>!
+                                        Trong 6 hộp quà có <b className="text-amber-700">1 hộp chứa ⭐ Ngôi Sao May Mắn</b> và <b className="text-slate-700">5 hộp quà khích lệ</b>!
                                     </p>
 
                                     <div className="grid grid-cols-3 gap-3 my-4">
