@@ -1870,664 +1870,6 @@
     }
 ];
 
-        // 24 bài giải cứu Vua: Ăn quân chiếu
-        const RESCUE_CAPTURE_24 = [
-            {
-                id: 1, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 1: Tượng Trắng hạ gục Xe Đen d1',
-                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN quân đang chiếu!',
-                tip: 'Soi đường chéo từ Tượng Trắng a4 xuống tận ô d1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,0': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
-                hintFrom: [4, 0], hintTo: [7, 3],
-                explain: 'Tượng Trắng a4 lùi chéo ăn gọn Xe Đen d1 (Txd1), giải nguy cho Vua Trắng!'
-            },
-            {
-                id: 2, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 2: Mã Trắng nhảy chữ L tiêu diệt Xe e1',
-                prompt: 'Xe Đen e1 đang chiếu Vua Trắng (g1)! Hãy dùng quân Trắng ĂN Xe Đen e1!',
-                tip: 'Mã Trắng c2 đứng cách ô e1 đúng 1 bước nhảy chữ L!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,2': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,4': 'bR', '7,6': 'wK' },
-                hintFrom: [6, 2], hintTo: [7, 4],
-                explain: 'Mã Trắng c2 nhảy chữ L ăn Xe Đen e1 (Mxe1), cứu Vua Trắng an toàn!'
-            },
-            {
-                id: 3, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 3: Tốt Trắng ăn chéo Tượng Đen d4',
-                prompt: 'Tượng Đen d4 đang chiếu chéo Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tốt Trắng e3 kiểm soát ô chéo d4 ngay trước mặt!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'bB', '5,4': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [5, 4], hintTo: [4, 3],
-                explain: 'Tốt Trắng e3 ăn chéo Tượng Đen d4 (exd4), chấm dứt đòn chiếu!'
-            },
-            {
-                id: 4, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 4: Tốt Trắng g2 bắt gọn Mã Đen h3',
-                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
-                tip: 'Tốt Trắng g2 có thể ăn chéo lên ô h3!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 6], hintTo: [5, 7],
-                explain: 'Tốt Trắng g2 ăn chéo Mã Đen h3 (gxh3), giải cứu Vua Trắng!'
-            },
-            {
-                id: 5, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 5: Vua Trắng tự tay bắt Hậu Đen g2',
-                prompt: 'Hậu Đen g2 đang chiếu sát mặt Vua Trắng (g1) mà không có người bảo vệ! Hãy ĂN Hậu Đen!',
-                tip: 'Khi quân chiếu đứng sát cạnh và không có quân bảo vệ, chính Vua có thể ăn nó!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'bQ', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 6],
-                explain: 'Hậu Đen g2 không có quân bảo vệ nên Vua Trắng g1 ăn luôn Hậu (Vxg2)!'
-            },
-            {
-                id: 6, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 6: Vua Trắng ăn Xe Đen g2',
-                prompt: 'Xe Đen g2 đang chiếu sát Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Xe Đen!',
-                tip: 'Xe Đen g2 không có quân nào bảo vệ từ xa.',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'bR', '6,7': 'wP', '7,0': 'wR', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 6],
-                explain: 'Vua Trắng g1 ăn gọn Xe Đen g2 (Vxg2) không có người bảo vệ!'
-            },
-            {
-                id: 7, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 7: Xe Trắng a2 quét ngang ăn Hậu g2',
-                prompt: 'Hậu Đen g2 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Xe Trắng a2 nằm trên cùng hàng ngang số 2 với Hậu Đen g2!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,0': 'wR', '6,5': 'wP', '6,6': 'bQ', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 0], hintTo: [6, 6],
-                explain: 'Xe Trắng a2 phóng ngang hàng 2 ăn Hậu Đen g2 (Xxg2) hoặc Vua ăn g2 (Vxg2)!'
-            },
-            {
-                id: 8, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 8: Hậu Trắng d1 bắt gọn Mã Đen f3',
-                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
-                tip: 'Hậu Trắng d1 ngắm chéo tới f3, hoặc Tốt g2 cũng ăn chéo được f3!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'wQ', '7,6': 'wK' },
-                hintFrom: [7, 3], hintTo: [5, 5],
-                explain: 'Hậu Trắng d1 ăn Mã Đen f3 (Hxf3) hoặc Tốt g2 ăn f3 (gxf3) đều giải cứu Vua!'
-            },
-            {
-                id: 9, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
-                title: 'Bài 9: Tượng Đen g4 tiêu diệt Xe Trắng c8',
-                prompt: 'Lượt Đen: Xe Trắng c8 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tượng Đen g4 ngắm dọc đường chéo g4–c8!',
-                pieces: { '0,2': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,6': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 6], hintTo: [0, 2],
-                explain: 'Tượng Đen g4 lùi theo đường chéo ăn Xe Trắng c8 (Txc8), cứu Vua Đen!'
-            },
-            {
-                id: 10, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
-                title: 'Bài 10: Mã Đen c7 nhảy chữ L ăn Xe Trắng e8',
-                prompt: 'Lượt Đen: Xe Trắng e8 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
-                tip: 'Mã Đen c7 nhảy hình chữ L tới ngay ô e8!',
-                pieces: { '0,4': 'wR', '0,6': 'bK', '1,2': 'bN', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [1, 2], hintTo: [0, 4],
-                explain: 'Mã Đen c7 nhảy chữ L ăn gọn Xe Trắng e8 (Mxe8)!'
-            },
-            {
-                id: 11, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
-                title: 'Bài 11: Tốt Đen e6 ăn chéo Tượng Trắng d5',
-                prompt: 'Lượt Đen: Tượng Trắng d5 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tốt Đen đi từ trên xuống dưới và ăn chéo xuống ô d5!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,4': 'bP', '3,3': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [2, 4], hintTo: [3, 3],
-                explain: 'Tốt Đen e6 ăn chéo Tượng Trắng d5 (exd5), giải nguy cho Vua Đen!'
-            },
-            {
-                id: 12, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'b',
-                title: 'Bài 12: Tốt Đen g7 bắt gọn Mã Trắng h6',
-                prompt: 'Lượt Đen: Mã Trắng h6 đang chiếu Vua Đen (g8)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tốt Đen g7 ăn chéo xuống ô h6!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,7': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [1, 6], hintTo: [2, 7],
-                explain: 'Tốt Đen g7 ăn chéo Mã Trắng h6 (gxh6), cứu Vua Đen!'
-            },
-            {
-                id: 13, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 13: Xe Trắng b1 lao lên bắt Tượng Đen b7',
-                prompt: 'Tượng Đen b7 đang chiếu Vua Trắng (h1) theo đường chéo dài! Hãy ĂN Tượng Đen!',
-                tip: 'Xe Trắng b1 nằm trên cùng cột b với Tượng Đen b7!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,1': 'bB', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,1': 'wR', '7,7': 'wK' },
-                hintFrom: [7, 1], hintTo: [1, 1],
-                explain: 'Xe Trắng b1 phóng thẳng cột b ăn Tượng Đen b7 (Xxb7)!'
-            },
-            {
-                id: 14, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 14: Xe Trắng e5 lao xuống bắt Mã Đen e2',
-                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách ĂN Mã Đen!',
-                tip: 'Xe Trắng e5 nằm ngay trên cột e phía trên Mã Đen e2!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,4': 'wR', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [3, 4], hintTo: [6, 4],
-                explain: 'Xe Trắng e5 lao xuống ăn gọn Mã Đen e2 (Xxe2)!'
-            },
-            {
-                id: 15, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 15: Xe Trắng h5 ăn Hậu Đen h2',
-                prompt: 'Hậu Đen h2 đang chiếu sát Vua Trắng (g1)! Hãy ĂN Hậu Đen ngay!',
-                tip: 'Xe Trắng h5 trên cột h có thể ăn Hậu Đen h2 (và được Vua g1 bảo vệ)!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,7': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'bQ', '7,6': 'wK' },
-                hintFrom: [3, 7], hintTo: [6, 7],
-                explain: 'Xe Trắng h5 lao xuống ăn Hậu Đen h2 (Xxh2) hoặc Vua g1 ăn h2 (Vxh2)!'
-            },
-            {
-                id: 16, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 16: Tốt Trắng b6 bắt sống Hậu Đen a7',
-                prompt: 'Hậu Đen a7 đang chiếu chéo Vua Trắng (g1)! Hãy dùng quân Trắng ĂN Hậu Đen!',
-                tip: 'Tốt Trắng b6 đứng ngay cạnh đường chéo và ăn chéo được ô a7!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bQ', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [2, 1], hintTo: [1, 0],
-                explain: 'Tốt Trắng b6 ăn chéo bắt sống Hậu Đen a7 (bxa7), chiến thắng ngoạn mục!'
-            },
-            {
-                id: 17, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 17: Hậu Trắng f5 bắn chéo ăn Xe Đen b1',
-                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Hậu Trắng f5 ngắm dọc đường chéo f5–b1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,5': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
-                hintFrom: [3, 5], hintTo: [7, 1],
-                explain: 'Hậu Trắng f5 lùi chéo ăn gọn Xe Đen b1 (Hxb1)!'
-            },
-            {
-                id: 18, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 18: Mã Trắng b3 nhảy chữ L bắt Tượng Đen c5',
-                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy ĂN Tượng Đen!',
-                tip: 'Mã Trắng b3 nhảy hình chữ L lên đúng ô c5!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '5,1': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [5, 1], hintTo: [3, 2],
-                explain: 'Mã Trắng b3 nhảy chữ L ăn gọn Tượng Đen c5 (Mxc5)!'
-            },
-            {
-                id: 19, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 19: Tượng Trắng f6 tiêu diệt Tượng Đen d4',
-                prompt: 'Tượng Đen d4 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tượng Trắng f6 ngắm chéo xuống ô d4!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'wB', '4,3': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [2, 5], hintTo: [4, 3],
-                explain: 'Tượng Trắng f6 ăn chéo Tượng Đen d4 (Txd4), cứu Vua Trắng!'
-            },
-            {
-                id: 20, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 20: Xe Trắng a1 quét ngang bắt Xe Đen e1',
-                prompt: 'Xe Đen e1 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Xe Trắng a1 nằm trên cùng hàng ngang số 1 với Xe Đen e1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,0': 'wR', '7,4': 'bR', '7,6': 'wK' },
-                hintFrom: [7, 0], hintTo: [7, 4],
-                explain: 'Xe Trắng a1 lao ngang hàng 1 ăn gọn Xe Đen e1 (Xxe1)!'
-            },
-            {
-                id: 21, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 21: Vua Trắng bắt Tốt Đen f2',
-                prompt: 'Tốt Đen f2 đang chiếu sát Vua Trắng (g1) không có người bảo vệ! Hãy ĂN Tốt Đen!',
-                tip: 'Vua Trắng g1 có thể ăn luôn Tốt Đen f2.',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'bP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 5],
-                explain: 'Tốt Đen f2 không có quân bảo vệ nên Vua Trắng g1 ăn luôn Tốt (Vxf2)!'
-            },
-            {
-                id: 22, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 22: Xe f1 hoặc Tốt g2 tiêu diệt Mã Đen f3',
-                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Xe Trắng f1 trên cột f hoặc Tốt g2 đều ăn được Mã Đen f3!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,6': 'wP', '6,7': 'wP', '7,5': 'wR', '7,6': 'wK' },
-                hintFrom: [7, 5], hintTo: [5, 5],
-                explain: 'Xe Trắng f1 ăn Mã f3 (Xxf3) hoặc Tốt g2 ăn f3 (gxf3) đều cứu Vua Trắng!'
-            },
-            {
-                id: 23, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 23: Hậu Trắng c4 bắt gọn Mã Đen e2',
-                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Hậu Trắng c4 ngắm chéo xuống ô e2!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wQ', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 2], hintTo: [6, 4],
-                explain: 'Hậu Trắng c4 ăn chéo Mã Đen e2 (Hxe2), giải nguy cho Vua Trắng!'
-            },
-            {
-                id: 24, level: '🗡️ Ăn Quân Đang Chiếu', turn: 'w',
-                title: 'Bài 24: Tốt Trắng b4 hạ gục Tượng Đen c5',
-                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy ĂN quân đang chiếu!',
-                tip: 'Tốt Trắng b4 ăn chéo lên ô c5!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '4,1': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 1], hintTo: [3, 2],
-                explain: 'Tốt Trắng b4 ăn chéo Tượng Đen c5 (bxc5), giải cứu Vua Trắng!'
-            }
-        ];
-
-        const RESCUE_BLOCK_24 = [
-            {
-                id: 1, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 1: Mã Trắng g3 lùi về f1 che đường Xe',
-                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy cứu Vua bằng cách CHE đường chiếu!',
-                tip: 'Đưa quân Trắng vào ô e1 hoặc f1 trên hàng 1 để chắn trước mặt Vua g1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,6': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
-                hintFrom: [5, 6], hintTo: [7, 5],
-                explain: 'Mã Trắng g3 nhảy chữ L về f1 (Mf1), che chắn hoàn toàn tia chiếu của Xe Đen d1!'
-            },
-            {
-                id: 2, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 2: Tốt Trắng e2 tiến lên che đường Tượng',
-                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHE đường chiếu!',
-                tip: 'Đẩy Tốt Trắng e2 lên e3 hoặc e4 để cắt ngang đường chéo c5–g1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,4': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 4], hintTo: [5, 4],
-                explain: 'Tốt Trắng e2 tiến lên e3 (hoặc e4), dựng lá chắn cắt đứt đường chéo của Tượng Đen c5!'
-            },
-            {
-                id: 3, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 3: Tượng Trắng c3 lùi về e1 che Xe Đen',
-                prompt: 'Xe Đen a1 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
-                tip: 'Tượng Trắng c3 có thể lùi chéo xuống ô e1 nằm giữa Xe a1 và Vua g1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,2': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,0': 'bR', '7,6': 'wK' },
-                hintFrom: [5, 2], hintTo: [7, 4],
-                explain: 'Tượng Trắng c3 lùi về e1 (Te1), che chắn an toàn cho Vua Trắng g1!'
-            },
-            {
-                id: 4, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 4: Xe Trắng a4 sang d4 che đường Hậu',
-                prompt: 'Hậu Đen b6 đang chiếu chéo Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
-                tip: 'Tìm ô trên đường chéo b6–g1 mà Xe Trắng a4 có thể đi tới!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bQ', '4,0': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 0], hintTo: [4, 3],
-                explain: 'Xe Trắng a4 tiến ngang sang d4 (Xd4), chắn ngang đường chéo b6–g1 của Hậu Đen!'
-            },
-            {
-                id: 5, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 5: Hậu Trắng d4 lùi về d1 che Xe Đen',
-                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
-                tip: 'Hậu Trắng d4 lùi thẳng cột d xuống ô d1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
-                hintFrom: [4, 3], hintTo: [7, 3],
-                explain: 'Hậu Trắng d4 lùi về d1 (Hd1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 6, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 6: Tốt Trắng d2 tiến 2 bước lên d4 che Tượng',
-                prompt: 'Tượng Đen a7 đang chiếu chéo Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
-                tip: 'Tốt Trắng ở vị trí ban đầu d2 được phép tiến thẳng 2 ô lên d4!',
-                pieces: { '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,3': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 3], hintTo: [4, 3],
-                explain: 'Tốt Trắng d2 tiến 2 ô lên d4 (d4), cắt ngang đường chéo a7–g1 của Tượng Đen!'
-            },
-            {
-                id: 7, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 7: Mã Trắng c2 nhảy lên d4 hoặc e3 che Hậu',
-                prompt: 'Hậu Đen c5 đang chiếu Vua Trắng (g1)! Hãy nhảy Mã Trắng CHE đường chiếu!',
-                tip: 'Từ c2, Mã nhảy chữ L tới d4 hoặc e3 đều nằm trên đường chéo c5–g1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bQ', '6,2': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 2], hintTo: [4, 3],
-                explain: 'Mã Trắng c2 nhảy chữ L lên d4 (Md4) hoặc e3 (Me3), che chắn đường chéo của Hậu Đen!'
-            },
-            {
-                id: 8, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 8: Xe Trắng e4 lùi về e1 che Xe Đen',
-                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
-                tip: 'Xe Trắng e4 lùi thẳng cột e xuống ô e1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,4': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
-                hintFrom: [4, 4], hintTo: [7, 4],
-                explain: 'Xe Trắng e4 lùi xuống e1 (Xe1), che chắn an toàn cho Vua Trắng!'
-            },
-            {
-                id: 9, level: '🛡️ Che Đường Chiếu', turn: 'b',
-                title: 'Bài 9: Mã Đen f6 lùi về e8 che Xe Trắng',
-                prompt: 'Lượt Đen: Xe Trắng b8 đang chiếu Vua Đen (g8)! Hãy dùng Mã Đen CHE đường chiếu!',
-                tip: 'Mã Đen f6 nhảy hình chữ L về ô e8 giữa Xe Trắng b8 và Vua Đen g8!',
-                pieces: { '0,1': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [2, 5], hintTo: [0, 4],
-                explain: 'Mã Đen f6 nhảy chữ L về e8 (Me8), che chắn cho Vua Đen g8!'
-            },
-            {
-                id: 10, level: '🛡️ Che Đường Chiếu', turn: 'b',
-                title: 'Bài 10: Tốt Đen d7 tiến 2 bước lên d5 che Tượng',
-                prompt: 'Lượt Đen: Tượng Trắng b3 đang chiếu Vua Đen (g8)! Hãy đẩy Tốt Đen CHE đường chiếu!',
-                tip: 'Tốt Đen d7 tiến 2 bước xuống d5 để cắt đường chéo b3–g8!',
-                pieces: { '0,6': 'bK', '1,3': 'bP', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,1': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [1, 3], hintTo: [3, 3],
-                explain: 'Tốt Đen d7 tiến 2 bước xuống d5 (d5), che chắn đường chéo của Tượng Trắng!'
-            },
-            {
-                id: 11, level: '🛡️ Che Đường Chiếu', turn: 'b',
-                title: 'Bài 11: Xe Đen e4 tiến lên e6 che đường Hậu',
-                prompt: 'Lượt Đen: Hậu Trắng c4 đang chiếu Vua Đen (g8)! Hãy dùng Xe Đen CHE đường chiếu!',
-                tip: 'Ô e6 nằm ngay trên đường chéo c4–g8 và thẳng cột e của Xe Đen e4!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wQ', '4,4': 'bR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 4], hintTo: [2, 4],
-                explain: 'Xe Đen e4 tiến lên e6 (Xe6), che chắn cho Vua Đen g8!'
-            },
-            {
-                id: 12, level: '🛡️ Che Đường Chiếu', turn: 'b',
-                title: 'Bài 12: Tượng Đen g5 lùi về d8 che Xe Trắng',
-                prompt: 'Lượt Đen: Xe Trắng a8 đang chiếu Vua Đen (g8)! Hãy dùng Tượng Đen CHE đường chiếu!',
-                tip: 'Tượng Đen g5 ngắm chéo lên ô d8 trên hàng ngang số 8!',
-                pieces: { '0,0': 'wR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [3, 6], hintTo: [0, 3],
-                explain: 'Tượng Đen g5 lùi chéo về d8 (Td8), che chắn cho Vua Đen g8!'
-            },
-            {
-                id: 13, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 13: Tượng Trắng a3 tiến lên c5 che Hậu Đen',
-                prompt: 'Hậu Đen b6 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
-                tip: 'Ô c5 nằm ngay trên đường chéo b6–g1 và đường chéo từ Tượng a3!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bQ', '5,0': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [5, 0], hintTo: [3, 2],
-                explain: 'Tượng Trắng a3 tiến lên c5 (Tc5), che chắn cho Vua Trắng g1!'
-            },
-            {
-                id: 14, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 14: Mã Trắng d3 lùi về e1 che Xe Đen',
-                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Mã Trắng CHE đường chiếu!',
-                tip: 'Từ d3, Mã nhảy chữ L xuống ô e1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,3': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
-                hintFrom: [5, 3], hintTo: [7, 4],
-                explain: 'Mã Trắng d3 nhảy chữ L về e1 (Me1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 15, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 15: Tốt Trắng d2 tiến 2 bước lên d4 che Tượng',
-                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
-                tip: 'Tốt Trắng d2 tiến 2 bước lên d4 để chắn đường chéo b6–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,3': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 3], hintTo: [4, 3],
-                explain: 'Tốt Trắng d2 tiến 2 ô lên d4 (d4), cắt ngang tia chiếu của Tượng Đen b6!'
-            },
-            {
-                id: 16, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 16: Xe Trắng d4 lùi về d1 che Hậu Đen',
-                prompt: 'Hậu Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
-                tip: 'Xe Trắng d4 lùi thẳng cột d xuống ô d1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,3': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bQ', '7,6': 'wK' },
-                hintFrom: [4, 3], hintTo: [7, 3],
-                explain: 'Xe Trắng d4 lùi xuống d1 (Xd1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 17, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 17: Tượng Trắng g4 lùi về e3 che Tượng Đen a7',
-                prompt: 'Tượng Đen a7 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
-                tip: 'Tượng Trắng g4 lùi chéo về e3 để chắn đường chéo a7–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,6': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [4, 6], hintTo: [5, 4],
-                explain: 'Tượng Trắng g4 lùi về e3 (Te3), che chắn an toàn cho Vua Trắng!'
-            },
-            {
-                id: 18, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 18: Hậu Trắng c3 lùi về hàng 1 che Xe Đen b1',
-                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
-                tip: 'Hậu Trắng c3 có thể lùi thẳng về c1 hoặc lùi chéo về e1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,2': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
-                hintFrom: [5, 2], hintTo: [7, 4],
-                explain: 'Hậu Trắng c3 lùi về e1 (He1) hoặc c1 (Hc1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 19, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 19: Tượng Trắng b5 lùi chéo về f1 che Xe Đen',
-                prompt: 'Xe Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Tượng Trắng CHE đường chiếu!',
-                tip: 'Tượng Trắng b5 ngắm chéo xuống tận ô f1 ngay cạnh Vua Trắng!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,1': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bR', '7,6': 'wK' },
-                hintFrom: [3, 1], hintTo: [7, 5],
-                explain: 'Tượng Trắng b5 lùi chéo dài về f1 (Tf1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 20, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 20: Mã Trắng f5 nhảy về d4 hoặc e3 che Tượng',
-                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy nhảy Mã Trắng CHE đường chiếu!',
-                tip: 'Từ f5, Mã nhảy chữ L tới d4 hoặc e3 đều chắn đường chéo b6–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '3,5': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [3, 5], hintTo: [4, 3],
-                explain: 'Mã Trắng f5 nhảy chữ L sang d4 (Md4) hoặc e3 (Me3), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 21, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 21: Xe Trắng e6 lùi xuống e3 che Tượng Đen b6',
-                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy dùng Xe Trắng CHE đường chiếu!',
-                tip: 'Ô e3 nằm ngay trên đường chéo b6–g1 và thẳng cột e của Xe Trắng e6!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '2,4': 'wR', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [2, 4], hintTo: [5, 4],
-                explain: 'Xe Trắng e6 lùi xuống e3 (Xe3), che chắn đường chéo của Tượng Đen!'
-            },
-            {
-                id: 22, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 22: Mã Trắng g3 lùi về f1 che Hậu Đen c1',
-                prompt: 'Hậu Đen c1 đang chiếu Vua Trắng (g1)! Hãy dùng Mã Trắng CHE đường chiếu!',
-                tip: 'Mã Trắng g3 nhảy hình chữ L xuống f1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,6': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,2': 'bQ', '7,6': 'wK' },
-                hintFrom: [5, 6], hintTo: [7, 5],
-                explain: 'Mã Trắng g3 nhảy chữ L về f1 (Mf1), che chắn cho Vua Trắng!'
-            },
-            {
-                id: 23, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 23: Tốt Trắng e2 tiến 1 bước lên e3 che Hậu',
-                prompt: 'Hậu Đen a7 đang chiếu Vua Trắng (g1)! Hãy đẩy Tốt Trắng CHE đường chiếu!',
-                tip: 'Ô e3 nằm ngay trên đường chéo a7–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bQ', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,4': 'wP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [6, 4], hintTo: [5, 4],
-                explain: 'Tốt Trắng e2 tiến lên e3 (e3), dựng lá chắn bảo vệ Vua Trắng!'
-            },
-            {
-                id: 24, level: '🛡️ Che Đường Chiếu', turn: 'w',
-                title: 'Bài 24: Hậu Trắng f5 lùi thẳng về f1 che Xe Đen',
-                prompt: 'Xe Đen b1 đang chiếu Vua Trắng (g1)! Hãy dùng Hậu Trắng CHE đường chiếu!',
-                tip: 'Hậu Trắng f5 lùi thẳng cột f xuống ô f1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,5': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,1': 'bR', '7,6': 'wK' },
-                hintFrom: [3, 5], hintTo: [7, 5],
-                explain: 'Hậu Trắng f5 lùi thẳng về f1 (Hf1), che chắn an toàn cho Vua Trắng!'
-            }
-        ];
-
-        const RESCUE_RUN_24 = [
-            {
-                id: 1, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 1: Vua Trắng bước lên g2 thoát chiếu hàng 1',
-                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy di chuyển Vua (CHẠY) tới ô an toàn!',
-                tip: 'Hàng ngang số 1 đang bị Xe Đen d1 khóa kín — hãy bước Vua lên hàng 2!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 6],
-                explain: 'Vua Trắng g1 bước lên ô trống g2 (Vg2), thoát khỏi tia chiếu ngang của Xe Đen d1!'
-            },
-            {
-                id: 2, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 2: Vua Trắng sang f1 hoặc h1 tránh đường chéo',
-                prompt: 'Tượng Đen c5 đang chiếu chéo Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Tránh đường chéo c5–g1 bằng cách bước ngang sang f1 hoặc h1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1) đều hoàn toàn an toàn!'
-            },
-            {
-                id: 3, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 3: Vua Trắng bước ngang thoát cú nhảy Mã f3',
-                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Mã f3 chỉ kiểm soát g1 và h2 — hai ô f1 và h1 đều an toàn!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1) thoát khỏi tầm nhảy chữ L của Mã Đen!'
-            },
-            {
-                id: 4, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 4: Vua Trắng rời khỏi cột g bị Hậu Đen chiếu',
-                prompt: 'Hậu Đen g6 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Đừng bước lên g2 vì vẫn nằm trên cột g của Hậu Đen — hãy sang f1 hoặc h1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,6': 'bQ', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1) thoát khỏi cột g!'
-            },
-            {
-                id: 5, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 5: Vua Trắng bước ngang tránh Xe Đen g5',
-                prompt: 'Xe Đen g5 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi cột g!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bR', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1) hoàn toàn an toàn!'
-            },
-            {
-                id: 6, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 6: Vua Trắng thoát đường chéo Tượng Đen b6',
-                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Bước ngang sang f1 hoặc h1 để thoát khỏi đường chéo b6–g1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 bước sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 7, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 7: Vua Trắng tránh cú chiếu của Mã Đen h3',
-                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Mã h3 kiểm soát g1 và f2 — hãy sang f1 hoặc h1!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 8, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 8: Vua Trắng chui lên cửa sổ h2 thoát Hậu',
-                prompt: 'Hậu Đen c1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Ô h2 đang mở cửa chờ Vua Trắng bước lên!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '7,2': 'bQ', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 7],
-                explain: 'Vua Trắng g1 bước chéo lên h2 (Vh2), thoát khỏi hàng ngang số 1!'
-            },
-            {
-                id: 9, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
-                title: 'Bài 9: Vua Đen bước xuống g7 tránh Xe Trắng b8',
-                prompt: 'Lượt Đen: Xe Trắng b8 đang chiếu ngang hàng 8 vào Vua Đen (g8)! Hãy CHẠY Vua!',
-                tip: 'Ô g7 đang trống để Vua Đen lùi xuống!',
-                pieces: { '0,1': 'wR', '0,6': 'bK', '1,5': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [0, 6], hintTo: [1, 6],
-                explain: 'Vua Đen g8 bước xuống g7 (Vg7), thoát khỏi hàng ngang số 8!'
-            },
-            {
-                id: 10, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
-                title: 'Bài 10: Vua Đen sang f8 hoặc h8 tránh Tượng c4',
-                prompt: 'Lượt Đen: Tượng Trắng c4 đang chiếu chéo Vua Đen (g8)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f8 hoặc h8 để rời khỏi đường chéo a2–g8!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '4,2': 'wB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [0, 6], hintTo: [0, 5],
-                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8)!'
-            },
-            {
-                id: 11, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
-                title: 'Bài 11: Vua Đen tránh cú nhảy Mã Trắng f6',
-                prompt: 'Lượt Đen: Mã Trắng f6 đang chiếu Vua Đen (g8)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f8 hoặc h8 đều hoàn toàn an toàn!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,5': 'wN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [0, 6], hintTo: [0, 5],
-                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8)!'
-            },
-            {
-                id: 12, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'b',
-                title: 'Bài 12: Vua Đen rời cột g tránh Hậu Trắng g3',
-                prompt: 'Lượt Đen: Hậu Trắng g3 đang chiếu dọc cột g vào Vua Đen (g8)! Hãy CHẠY Vua!',
-                tip: 'Đừng xuống g7 — hãy bước ngang sang f8 hoặc h8!',
-                pieces: { '0,6': 'bK', '1,5': 'bP', '1,7': 'bP', '5,6': 'wQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [0, 6], hintTo: [0, 5],
-                explain: 'Vua Đen g8 chạy sang f8 (Vf8) hoặc h8 (Vh8) thoát khỏi cột g!'
-            },
-            {
-                id: 13, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 13: Vua Trắng bước lên f2 hoặc g2 thoát Xe d1',
-                prompt: 'Xe Đen d1 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua lên hàng 2!',
-                tip: 'Cả hai ô f2 và g2 đều đang mở sẵn cho Vua Trắng!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,6': 'wP', '6,7': 'wP', '7,3': 'bR', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 5],
-                explain: 'Vua Trắng g1 bước lên f2 (Vf2) hoặc g2 (Vg2), thoát khỏi hàng 1!'
-            },
-            {
-                id: 14, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 14: Vua Trắng sang f1 hoặc h1 thoát Tượng c5',
-                prompt: 'Tượng Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f1 hoặc h1 để thoát khỏi đường chéo c5–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 15, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 15: Vua Trắng tránh cú nhảy Mã Đen f3',
-                prompt: 'Mã Đen f3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước sang f1 hoặc h1 để thoát khỏi tầm kiểm soát của Mã f3!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,5': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 16, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 16: Vua Trắng rời cột g thoát Hậu Đen g6',
-                prompt: 'Hậu Đen g6 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f1 hoặc h1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,6': 'bQ', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 17, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 17: Vua Trắng tránh đường chéo Tượng Đen a7',
-                prompt: 'Tượng Đen a7 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi đường chéo a7–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,0': 'bB', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 18, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 18: Vua Trắng lên h2 thoát Xe Đen a1',
-                prompt: 'Xe Đen a1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Ô h2 đang mở cửa để Vua Trắng bước lên!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,6': 'wP', '7,0': 'bR', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 7],
-                explain: 'Vua Trắng g1 bước lên h2 (Vh2), thoát khỏi hàng ngang số 1!'
-            },
-            {
-                id: 19, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 19: Vua Trắng sang h1 tránh Mã Đen e2',
-                prompt: 'Mã Đen e2 đang chiếu Vua Trắng (g1)! Cẩn thận vì Mã e2 khóa luôn ô f1!',
-                tip: 'Ô f1 đang bị chính Mã Đen e2 kiểm soát — Vua chỉ chạy được sang h1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,4': 'bN', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 7],
-                explain: 'Tuyệt vời! Mã Đen e2 kiểm soát cả g1 lẫn f1 nên Vua Trắng chạy sang góc an toàn h1 (Vh1)!'
-            },
-            {
-                id: 20, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 20: Vua Trắng thoát đường chéo Hậu Đen c5',
-                prompt: 'Hậu Đen c5 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Bước ngang sang f1 hoặc h1 để rời khỏi đường chéo c5–g1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,2': 'bQ', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 21, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 21: Vua Trắng rời cột g thoát Xe Đen g5',
-                prompt: 'Xe Đen g5 đang chiếu dọc cột g vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Bước ngang sang f1 hoặc h1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '3,6': 'bR', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 22, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 22: Vua Trắng bước lên g2 thoát Hậu Đen b1',
-                prompt: 'Hậu Đen b1 đang chiếu ngang hàng 1 vào Vua Trắng (g1)! Hãy CHẠY Vua!',
-                tip: 'Hậu Đen b1 khóa cả hàng 1 lẫn đường chéo b1–h7 — chỉ duy nhất ô g2 an toàn!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '6,5': 'wP', '6,7': 'wP', '7,1': 'bQ', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [6, 6],
-                explain: 'Chính xác! Hậu Đen b1 kiểm soát hàng 1 và đường chéo b1–h7, nên Vua Trắng chỉ chạy được lên g2 (Vg2)!'
-            },
-            {
-                id: 23, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 23: Vua Trắng thoát đường chéo Tượng Đen b6',
-                prompt: 'Tượng Đen b6 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Bước ngang sang f1 hoặc h1!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '2,1': 'bB', '6,5': 'wP', '6,6': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            },
-            {
-                id: 24, level: '🏃 Di Chuyển Vua (Chạy)', turn: 'w',
-                title: 'Bài 24: Vua Trắng thoát cú chiếu Mã Đen h3',
-                prompt: 'Mã Đen h3 đang chiếu Vua Trắng (g1)! Hãy CHẠY Vua tới ô an toàn!',
-                tip: 'Bước sang f1 hoặc h1 để thoát khỏi tầm nhảy của Mã h3!',
-                pieces: { '0,5': 'bR', '0,6': 'bK', '1,5': 'bP', '1,6': 'bP', '1,7': 'bP', '5,7': 'bN', '6,5': 'wP', '6,7': 'wP', '7,6': 'wK' },
-                hintFrom: [7, 6], hintTo: [7, 5],
-                explain: 'Vua Trắng g1 chạy sang f1 (Vf1) hoặc h1 (Vh1)!'
-            }
-        ];
-
         // =========================================================
         // 7C. BÀN CỜ CHIẾN THUẬT CHO TỪNG HỌC SINH (TÌM CHIẾU & CỨU VUA)
         // =========================================================
@@ -4259,6 +3601,154 @@ function mateIsCheckmate(pieces,color) {
         }
 
 
+        // 30 thế giải chiếu nâng cao, kiểm tra toàn bộ nước hợp lệ.
+        const RESCUE_ADVANCED_30 = [
+            {"id":1,"fen":"r1bqkb1r/p1p1pppp/np6/3P4/P5PN/1P1n4/3PP2P/RNBQKB1R w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","7,0":"wR","7,1":"wN","0,2":"bB","1,2":"bP","7,2":"wB","0,3":"bQ","6,3":"wP","7,3":"wQ","0,4":"bK","1,4":"bP","6,4":"wP","7,4":"wK","0,5":"bB","1,5":"bP","7,5":"wB","1,6":"bP","0,7":"bR","1,7":"bP","6,7":"wP","7,7":"wR","4,7":"wN","2,0":"bN","5,1":"wP","4,0":"wP","3,3":"wP","2,1":"bP","4,6":"wP","5,3":"bN"},"solutions":[{"uci":"e2d3","method":"capture"}]},
+            {"id":2,"fen":"rn1qkb1r/1pN1p1pp/3p4/p3Np2/4n3/3P4/PPP2PPP/R1BQK2R b - - 0 1","turn":"b","pieces":{"0,0":"bR","6,0":"wP","7,0":"wR","0,1":"bN","1,1":"bP","6,1":"wP","1,2":"wN","6,2":"wP","7,2":"wB","0,3":"bQ","7,3":"wQ","0,4":"bK","1,4":"bP","7,4":"wK","0,5":"bB","6,5":"wP","1,6":"bP","6,6":"wP","0,7":"bR","1,7":"bP","6,7":"wP","7,7":"wR","2,3":"bP","5,3":"wP","3,0":"bP","4,4":"bN","3,4":"wN","3,5":"bP"},"solutions":[{"uci":"d8c7","method":"capture"}]},
+            {"id":3,"fen":"rq3bnr/pp2p1pp/2P2pb1/3p4/5P2/3Pk2P/PPN1P1P1/R2K1B1R b - - 0 1","turn":"b","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","7,0":"wR","1,1":"bP","6,1":"wP","1,4":"bP","6,4":"wP","0,5":"bB","7,5":"wB","0,6":"bN","1,6":"bP","6,6":"wP","0,7":"bR","1,7":"bP","7,7":"wR","5,3":"wP","3,3":"bP","7,3":"wK","4,5":"wP","5,7":"wP","2,6":"bB","5,4":"bK","2,2":"wP","2,5":"bP","0,1":"bQ","6,2":"wN"},"solutions":[{"uci":"e3f4","method":"run"},{"uci":"e3f2","method":"run"}]},
+            {"id":4,"fen":"3qkb1r/r4ppp/1p1p1n2/p2Kp3/P6P/3QPP2/1P2N3/1NB2BR1 w - - 0 1","turn":"w","pieces":{"6,1":"wP","7,1":"wN","7,2":"wB","0,3":"bQ","0,4":"bK","0,5":"bB","1,5":"bP","7,5":"wB","1,6":"bP","0,7":"bR","1,7":"bP","4,0":"wP","3,0":"bP","5,5":"wP","2,3":"bP","5,4":"wP","6,4":"wN","2,1":"bP","4,7":"wP","7,6":"wR","1,0":"bR","5,3":"wQ","3,4":"bP","3,3":"wK","2,5":"bN"},"solutions":[{"uci":"d5c6","method":"run"},{"uci":"d5c4","method":"run"}]},
+            {"id":5,"fen":"rnbk2Q1/p1qpb3/3p4/P1p3p1/2p3r1/1P5p/3PPP1P/RNB1KB1R b - - 0 1","turn":"b","pieces":{"0,0":"bR","1,0":"bP","7,0":"wR","0,1":"bN","7,1":"wN","0,2":"bB","7,2":"wB","1,3":"bP","6,3":"wP","6,4":"wP","7,4":"wK","6,5":"wP","7,5":"wB","0,6":"wQ","6,7":"wP","7,7":"wR","3,6":"bP","5,1":"wP","4,2":"bP","3,2":"bP","3,0":"wP","5,7":"bP","4,6":"bR","1,2":"bQ","2,3":"bP","1,4":"bB","0,3":"bK"},"solutions":[{"uci":"e7f8","method":"block"}]},
+            {"id":6,"fen":"1nbk2nr/3p1pp1/4p2p/1pB5/6PP/3P2q1/P2NP3/R2QKBN1 w - - 0 1","turn":"w","pieces":{"6,0":"wP","7,0":"wR","0,1":"bN","0,2":"bB","1,3":"bP","7,3":"wQ","6,4":"wP","7,4":"wK","1,5":"bP","7,5":"wB","0,6":"bN","1,6":"bP","7,6":"wN","0,7":"bR","2,4":"bP","2,7":"bP","4,6":"wP","4,7":"wP","0,3":"bK","5,3":"wP","3,1":"bP","6,3":"wN","3,2":"wB","5,6":"bQ"},"solutions":[{"uci":"c5f2","method":"block"}]},
+            {"id":7,"fen":"r1b1k2r/ppp1nppp/4P3/8/2N3P1/2N3n1/PPP2K2/R1Bq2bR w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","7,0":"wR","1,1":"bP","6,1":"wP","0,2":"bB","1,2":"bP","6,2":"wP","7,2":"wB","0,4":"bK","1,5":"bP","1,6":"bP","0,7":"bR","1,7":"bP","7,7":"wR","2,4":"wP","4,2":"wN","7,3":"bQ","1,4":"bN","4,6":"wP","6,5":"wK","5,6":"bN","5,2":"wN","7,6":"bB"},"solutions":[{"uci":"h1g1","method":"capture"},{"uci":"f2g3","method":"run"},{"uci":"f2g2","method":"run"}]},
+            {"id":8,"fen":"r1bq1b2/3pp2R/n1p2pk1/p3P1p1/P2P4/3BrPP1/1PP1N1P1/RN1QK3 b - - 0 1","turn":"b","pieces":{"0,0":"bR","7,0":"wR","6,1":"wP","0,2":"bB","6,2":"wP","0,3":"bQ","1,3":"bP","7,3":"wQ","1,4":"bP","7,4":"wK","0,5":"bB","6,6":"wP","4,0":"wP","5,5":"wP","3,0":"bP","4,3":"wP","2,2":"bP","5,6":"wP","3,6":"bP","2,0":"bN","3,4":"wP","2,5":"bP","7,1":"wN","5,4":"bR","6,4":"wN","1,7":"wR","2,6":"bK","5,3":"wB"},"solutions":[{"uci":"f6f5","method":"block"},{"uci":"e3e4","method":"block"},{"uci":"e3d3","method":"capture"}]},
+            {"id":9,"fen":"1rb1N3/p6p/4R2k/qpppBp1P/Pn3Pp1/1PP3P1/3P2K1/5BNR b - - 0 1","turn":"b","pieces":{"1,0":"bP","0,2":"bB","6,3":"wP","7,5":"wB","1,7":"bP","7,7":"wR","3,5":"bP","5,1":"wP","3,2":"bP","7,6":"wN","4,5":"wP","4,0":"wP","0,4":"wN","5,6":"wP","3,7":"wP","4,1":"bN","4,6":"bP","6,6":"wK","0,1":"bR","2,7":"bK","5,2":"wP","3,0":"bQ","3,3":"bP","2,4":"wR","3,1":"bP","3,4":"wB"},"solutions":[{"uci":"c8e6","method":"capture"}]},
+            {"id":10,"fen":"rq1k3b/p1n1r2p/1ppp1p2/5Pp1/1P1Q3N/P1Pp3R/R2N1n2/2BK1B2 w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","7,5":"wB","1,7":"bP","5,3":"bP","2,3":"bP","2,5":"bP","5,0":"wP","2,1":"bP","3,5":"wP","5,7":"wR","6,0":"wR","5,2":"wP","2,2":"bP","4,1":"wP","3,6":"bP","0,1":"bQ","0,3":"bK","1,2":"bN","6,3":"wN","0,7":"bB","4,7":"wN","1,4":"bR","7,2":"wB","4,3":"wQ","7,3":"wK","6,5":"bN"},"solutions":[{"uci":"d4f2","method":"capture"}]},
+            {"id":11,"fen":"r3k3/pbnp3p/1p2P2b/2p5/7q/BP1P3P/P1PQP3/R2NKBrR w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","7,0":"wR","6,2":"wP","1,3":"bP","0,4":"bK","6,4":"wP","7,5":"wB","7,6":"bR","1,7":"bP","7,7":"wR","5,3":"wP","5,7":"wP","2,4":"wP","5,1":"wP","2,7":"bB","2,1":"bP","3,2":"bP","6,3":"wQ","7,3":"wN","1,2":"bN","1,1":"bB","5,0":"wB","7,4":"wK","4,7":"bQ"},"solutions":[{"uci":"d1f2","method":"block"}]},
+            {"id":12,"fen":"2rk1Q2/p1pbp2r/1p1p1N1p/6p1/P7/2PPB3/2P1P1PP/RN1K1B1R b - - 0 1","turn":"b","pieces":{"1,0":"bP","7,0":"wR","7,1":"wN","1,2":"bP","6,2":"wP","1,4":"bP","6,4":"wP","7,5":"wB","6,6":"wP","6,7":"wP","7,7":"wR","2,7":"bP","4,0":"wP","2,3":"bP","1,7":"bR","5,3":"wP","3,6":"bP","7,3":"wK","5,2":"wP","0,5":"wQ","1,3":"bB","0,3":"bK","2,5":"wN","2,1":"bP","5,4":"wB","0,2":"bR"},"solutions":[{"uci":"d7e8","method":"block"}]},
+            {"id":13,"fen":"4kb1r/2p3p1/rp1n1p2/p1q4p/P1PK2P1/1P5B/R2PPn1P/1NB3N1 w - - 0 1","turn":"w","pieces":{"7,1":"wN","1,2":"bP","7,2":"wB","6,3":"wP","0,4":"bK","6,4":"wP","0,5":"bB","1,6":"bP","7,6":"wN","0,7":"bR","6,7":"wP","5,1":"wP","4,0":"wP","3,0":"bP","4,2":"wP","4,6":"wP","2,0":"bR","2,1":"bP","3,7":"bP","5,7":"wB","2,3":"bN","2,5":"bP","6,5":"bN","6,0":"wR","4,3":"wK","3,2":"bQ"},"solutions":[{"uci":"d4c3","method":"run"}]},
+            {"id":14,"fen":"rnb2b1r/1pp3p1/p2ppq2/2k1p2p/2Q5/4P2P/PPPP1PPR/R1B1KB2 b - - 0 1","turn":"b","pieces":{"0,0":"bR","6,0":"wP","7,0":"wR","0,1":"bN","1,1":"bP","6,1":"wP","0,2":"bB","1,2":"bP","6,2":"wP","7,2":"wB","6,3":"wP","7,4":"wK","0,5":"bB","6,5":"wP","7,5":"wB","1,6":"bP","6,6":"wP","0,7":"bR","5,4":"wP","2,3":"bP","2,0":"bP","5,7":"wP","2,5":"bQ","6,7":"wR","3,4":"bP","3,7":"bP","3,2":"bK","2,4":"bP","4,2":"wQ"},"solutions":[{"uci":"c5b6","method":"run"}]},
+            {"id":15,"fen":"r1b3nr/1q1nR3/2p5/2P2p2/pP2k1p1/4N1P1/PB2PKP1/1R2NB2 b - - 0 1","turn":"b","pieces":{"0,0":"bR","6,0":"wP","0,2":"bB","6,4":"wP","7,5":"wB","0,6":"bN","6,6":"wP","0,7":"bR","4,0":"bP","4,6":"bP","4,1":"wP","2,2":"bP","1,3":"bN","6,1":"wB","7,4":"wN","3,5":"bP","6,5":"wK","5,6":"wP","1,1":"bQ","7,1":"wR","3,2":"wP","5,4":"wN","4,4":"bK","1,4":"wR"},"solutions":[{"uci":"g8e7","method":"capture"},{"uci":"d7e5","method":"block"}]},
+            {"id":16,"fen":"2b5/1n1pk1pp/p2n4/2P2r2/1r1Kpp1P/P4PQ1/R3P1PR/2B2BN1 w - - 0 1","turn":"w","pieces":{"0,2":"bB","1,3":"bP","6,4":"wP","7,5":"wB","1,6":"bP","6,6":"wP","7,6":"wN","1,7":"bP","4,7":"wP","2,0":"bP","3,2":"wP","4,5":"bP","5,5":"wP","6,7":"wR","4,4":"bP","5,0":"wP","6,0":"wR","1,1":"bN","7,2":"wB","1,4":"bK","5,6":"wQ","2,3":"bN","3,5":"bR","4,3":"wK","4,1":"bR"},"solutions":[{"uci":"a3b4","method":"capture"},{"uci":"d4c3","method":"run"}]},
+            {"id":17,"fen":"r3kb1r/p1p1p2p/b3npN1/1p6/2QPP1n1/1P1P1P1P/P2N2Pq/R1B2BKR w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","7,0":"wR","1,2":"bP","7,2":"wB","0,4":"bK","1,4":"bP","0,5":"bB","7,5":"wB","6,6":"wP","0,7":"bR","1,7":"bP","7,7":"wR","3,1":"bP","5,7":"wP","5,1":"wP","2,0":"bB","5,3":"wP","2,4":"bN","6,3":"wN","4,3":"wP","5,5":"wP","2,6":"wN","4,4":"wP","4,6":"bN","7,6":"wK","2,5":"bP","4,2":"wQ","6,7":"bQ"},"solutions":[{"uci":"h1h2","method":"capture"}]},
+            {"id":18,"fen":"rn1k2Qr/p1pp4/b5p1/2B1p1Pp/2pqPn1P/3P4/P1P2P2/R3KBNR b - - 0 1","turn":"b","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","7,0":"wR","0,1":"bN","1,2":"bP","6,2":"wP","1,3":"bP","6,5":"wP","7,5":"wB","7,6":"wN","0,7":"bR","7,7":"wR","4,4":"wP","2,6":"bP","5,3":"wP","3,4":"bP","3,7":"bP","3,2":"wB","3,6":"wP","4,7":"wP","4,3":"bQ","4,5":"bN","7,4":"wK","2,0":"bB","0,3":"bK","4,2":"bP","0,6":"wQ"},"solutions":[{"uci":"h8g8","method":"capture"}]},
+            {"id":19,"fen":"1Q1k3r/rb1pn3/pp6/5ppp/6PP/3P3N/PPP1P3/R1BN1BK1 b - - 0 1","turn":"b","pieces":{"6,0":"wP","7,0":"wR","0,1":"wQ","6,1":"wP","6,2":"wP","7,2":"wB","1,3":"bP","6,4":"wP","7,5":"wB","0,7":"bR","5,3":"wP","2,0":"bP","3,5":"bP","4,7":"wP","1,0":"bR","5,7":"wN","7,3":"wN","3,7":"bP","4,6":"wP","3,6":"bP","7,6":"wK","0,3":"bK","2,1":"bP","1,4":"bN","1,1":"bB"},"solutions":[{"uci":"e7c8","method":"block"},{"uci":"b7c8","method":"block"}]},
+            {"id":20,"fen":"5bn1/p1rkp1pr/1ppp1p2/7p/PRPP2bP/4PP1R/1P2BP2/2q1K1N1 w - - 0 1","turn":"w","pieces":{"1,0":"bP","6,1":"wP","7,2":"bQ","1,4":"bP","0,5":"bB","6,5":"wP","0,6":"bN","1,6":"bP","7,6":"wN","4,0":"wP","4,7":"wP","3,7":"bP","5,5":"wP","2,3":"bP","4,3":"wP","4,6":"bB","5,7":"wR","1,3":"bK","1,7":"bR","4,2":"wP","2,5":"bP","2,2":"bP","1,2":"bR","5,4":"wP","7,4":"wK","2,1":"bP","6,4":"wB","4,1":"wR"},"solutions":[{"uci":"e2d1","method":"block"}]},
+            {"id":21,"fen":"1r6/1bp1p3/q4p2/Np1P2p1/Pp2RkPP/5P2/1BP3R1/1N2K3 b - - 0 1","turn":"b","pieces":{"7,1":"wN","1,2":"bP","6,2":"wP","1,4":"bP","7,4":"wK","4,7":"wP","3,1":"bP","1,1":"bB","4,0":"wP","4,1":"bP","2,5":"bP","3,3":"wP","5,5":"wP","3,0":"wN","6,1":"wB","4,6":"wP","4,5":"bK","3,6":"bP","0,1":"bR","6,6":"wR","2,0":"bQ","4,4":"wR"},"solutions":[{"uci":"f4f3","method":"run"}]},
+            {"id":22,"fen":"rn2kbn1/pp2p3/2p5/P2p1pp1/1P6/B1P2K1r/3PP3/1RQ2b2 w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","0,1":"bN","1,1":"bP","6,3":"wP","0,4":"bK","1,4":"bP","6,4":"wP","0,5":"bB","7,5":"bB","0,6":"bN","3,6":"bP","4,1":"wP","3,3":"bP","7,1":"wR","2,2":"bP","5,2":"wP","3,5":"bP","5,0":"wB","7,2":"wQ","3,0":"wP","5,5":"wK","5,7":"bR"},"solutions":[{"uci":"f3f2","method":"run"}]},
+            {"id":23,"fen":"r1b2b1r/p3p2p/2p1kp2/1p3pN1/5B2/8/PPP1PPPP/3RKB1R b - - 0 1","turn":"b","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","6,1":"wP","0,2":"bB","6,2":"wP","1,4":"bP","6,4":"wP","7,4":"wK","0,5":"bB","6,5":"wP","7,5":"wB","6,6":"wP","0,7":"bR","1,7":"bP","6,7":"wP","7,7":"wR","3,5":"bP","2,5":"bP","2,2":"bP","3,1":"bP","4,5":"wB","7,3":"wR","2,4":"bK","3,6":"wN"},"solutions":[{"uci":"f6g5","method":"capture"}]},
+            {"id":24,"fen":"r2k4/2pp1ppp/7n/pp3p2/1n6/1K1r1NPP/PP3P2/R1B2B1R w - - 0 1","turn":"w","pieces":{"0,0":"bR","6,0":"wP","7,0":"wR","6,1":"wP","1,2":"bP","7,2":"wB","1,3":"bP","1,5":"bP","6,5":"wP","7,5":"wB","1,6":"bP","1,7":"bP","7,7":"wR","3,0":"bP","3,1":"bP","5,6":"wP","3,5":"bP","2,7":"bN","0,3":"bK","5,7":"wP","5,5":"wN","4,1":"bN","5,1":"wK","5,3":"bR"},"solutions":[{"uci":"f1d3","method":"capture"}]},
+            {"id":25,"fen":"r2kb3/pp5n/3pp2b/4P3/1p1K2r1/BN1P2p1/P1P1P1B1/1R2Q1N1 w - - 0 1","turn":"w","pieces":{"0,0":"bR","1,0":"bP","6,0":"wP","1,1":"bP","6,2":"wP","6,4":"wP","7,6":"wN","5,3":"wP","4,1":"bP","2,3":"bP","5,0":"wB","2,4":"bP","0,3":"bK","7,4":"wQ","7,1":"wR","6,6":"wB","5,6":"bP","0,4":"bB","3,4":"wP","5,1":"wN","4,6":"bR","2,7":"bB","1,7":"bN","4,3":"wK"},"solutions":[{"uci":"e2e4","method":"block"},{"uci":"g2e4","method":"block"}]},
+            {"id":26,"fen":"r2n2nr/8/p2Pb3/5ppp/1P1Q3k/P1P2R1P/4P1B1/RN2K3 b - - 0 1","turn":"b","pieces":{"0,0":"bR","7,0":"wR","7,1":"wN","6,4":"wP","7,4":"wK","0,6":"bN","0,7":"bR","3,6":"bP","5,2":"wP","5,0":"wP","2,0":"bP","2,3":"wP","6,6":"wB","3,5":"bP","3,7":"bP","4,1":"wP","0,3":"bN","2,4":"bB","5,7":"wP","5,5":"wR","4,7":"bK","4,3":"wQ"},"solutions":[{"uci":"g5g4","method":"block"},{"uci":"f5f4","method":"block"}]},
+            {"id":27,"fen":"r2k1bnr/1p2pp1p/2p5/p2p2N1/P3PqbP/8/1Pn2KP1/RNQ2BR1 w - - 0 1","turn":"w","pieces":{"0,0":"bR","7,0":"wR","1,1":"bP","6,1":"wP","6,2":"bN","1,4":"bP","0,5":"bB","1,5":"bP","7,5":"wB","0,6":"bN","6,6":"wP","0,7":"bR","1,7":"bP","4,5":"bQ","3,0":"bP","4,4":"wP","4,6":"bB","7,1":"wN","3,6":"wN","6,5":"wK","2,2":"bP","7,2":"wQ","4,0":"wP","0,3":"bK","7,6":"wR","3,3":"bP","4,7":"wP"},"solutions":[{"uci":"g5f3","method":"block"},{"uci":"c1f4","method":"capture"}]},
+            {"id":28,"fen":"rn4nr/p2p4/5p2/1bp1p1B1/1pPP2kQ/P1N3P1/1P2PP2/R3KBNR b - - 0 1","turn":"b","pieces":{"0,0":"bR","1,0":"bP","7,0":"wR","0,1":"bN","6,1":"wP","1,3":"bP","6,4":"wP","7,4":"wK","6,5":"wP","7,5":"wB","0,6":"bN","7,6":"wN","0,7":"bR","7,7":"wR","4,2":"wP","4,7":"wQ","2,5":"bP","4,3":"wP","5,2":"wN","5,6":"wP","4,1":"bP","3,6":"wB","3,4":"bP","4,6":"bK","3,2":"bP","5,0":"wP","3,1":"bB"},"solutions":[{"uci":"h8h4","method":"capture"},{"uci":"g4f5","method":"run"}]},
+            {"id":29,"fen":"3k3r/4n2p/p3qb2/P1p2n2/2pP1P2/1r4KP/6RR/1NB3N1 w - - 0 1","turn":"w","pieces":{"7,6":"wN","0,7":"bR","1,7":"bP","3,2":"bP","4,3":"wP","4,5":"wP","5,7":"wP","6,7":"wR","7,2":"wB","4,2":"bP","2,0":"bP","5,1":"bR","0,3":"bK","1,4":"bN","3,0":"wP","7,1":"wN","2,5":"bB","5,6":"wK","2,4":"bQ","6,6":"wR","3,5":"bN"},"solutions":[{"uci":"g3g4","method":"run"},{"uci":"g3f2","method":"run"}]},
+            {"id":30,"fen":"1nr2b1r/4pN1p/1p2k1p1/P1p5/2B3n1/N1P2PP1/P2K3P/R1B1R3 b - - 0 1","turn":"b","pieces":{"6,0":"wP","0,1":"bN","7,2":"wB","6,3":"wK","1,4":"bP","0,5":"bB","1,5":"wN","0,7":"bR","1,7":"bP","6,7":"wP","5,2":"wP","2,1":"bP","5,6":"wP","2,6":"bP","3,0":"wP","5,5":"wP","5,0":"wN","3,2":"bP","0,2":"bR","7,0":"wR","2,4":"bK","7,4":"wR","4,6":"bN","4,2":"wB"},"solutions":[{"uci":"e6d7","method":"run"},{"uci":"e6f6","method":"run"},{"uci":"e6f5","method":"run"}]}
+        ];
+        function RescueAdvancedPlayer({side, exercises}) {
+            const [index,setIndex]=useState(0);
+            const [results,setResults]=useState({});
+            const [selected,setSelected]=useState(null);
+            const [feedback,setFeedback]=useState(null);
+            const [showGift,setShowGift]=useState(false);
+            const ex=exercises[index];
+            const result=results[ex.id];
+            const board=result ? result.board : ex.pieces;
+            
+            const count=Object.keys(results).length;
+            const stars=Object.values(results).filter(x=>x.picked!==null&&x.boxes[x.picked].hasStar).length;
+            const left=side===1;
+            const pending=!!result&&result.picked===null;
+            const nextIndex=()=>{for(let offset=1;offset<=exercises.length;offset++){const j=(index+offset)%exercises.length;if(!results[exercises[j].id])return j;}return index;};
+            const load=(j)=>{if(pending)return;SoundFX.click();setIndex(j);setSelected(null);setFeedback(null);setShowGift(false);};
+            const squareClick=(r,c)=>{
+                if(result)return;
+                const code=board[`${r},${c}`];
+                if(code&&code[0]===ex.turn){SoundFX.click();setSelected([r,c]);setFeedback(null);return;}
+                if(!selected){setFeedback({text:'Hãy chọn quân của bên đến lượt trước nhé!',bad:false});return;}
+                const [fr,fc]=selected;
+                const moving=board[`${fr},${fc}`];
+                setSelected(null);
+                const fail=text=>{SoundFX.error();setFeedback({text,bad:true});};
+                if(!isPseudoLegalMove(board,fr,fc,r,c))return fail('Nước đi không hợp lệ. Hãy kiểm tra hướng đi và quân cản!');
+                // Các thế được chọn không có tốt chuẩn bị phong cấp, quyền nhập thành hay bắt tốt qua đường.
+                const nb={...board};delete nb[`${fr},${fc}`];nb[`${r},${c}`]=moving;
+                if(getCheckersAgainstKing(nb,ex.turn).length)return fail('Vua vẫn bị chiếu hoặc ô đến không an toàn. Hãy thử lại!');
+                const checker=getCheckersAgainstKing(board,ex.turn).some(x=>x.r===r&&x.c===c);
+                const method=checker?'Ăn quân chiếu':moving[1]==='K'?'Di chuyển vua an toàn':'Che đường chiếu';
+                const record={board:nb,move:[fr,fc,r,c],method,boxes:generateSixGiftBoxes(),picked:null};
+                setResults(prev=>({...prev,[ex.id]:record}));setFeedback(null);setShowGift(true);SoundFX.victory();
+            };
+            const pick=idx=>{
+                if(!pending)return;
+                const item=result.boxes[idx];
+                setResults(prev=>{const old=prev[ex.id];if(!old||old.picked!==null)return prev;return {...prev,[ex.id]:{...old,picked:idx}};});
+                playMazeReward(item);
+            };
+            const giftColors=['from-rose-100 to-rose-200 border-rose-500','from-sky-100 to-sky-200 border-sky-500','from-emerald-100 to-emerald-200 border-emerald-500','from-amber-100 to-amber-200 border-amber-500','from-purple-100 to-purple-200 border-purple-500','from-orange-100 to-orange-200 border-orange-500'];
+            const checkedKing=result?null:findKingPos(board,ex.turn);
+            const move=result?.move;
+            const arrows=move?[{fromR:move[0],fromC:move[1],toR:move[2],toC:move[3],color:'#22c55e'}]:[];
+            return <article className={`mate-player relative flex flex-col items-center rounded-3xl border-4 bg-white shadow-lg p-2 sm:p-3 ${left?'border-rose-400':'border-sky-400'}`}>
+                <div className="w-full flex items-center justify-between flex-wrap gap-1">
+                    <span className={`rounded-full px-3 py-1 text-sm font-black text-white ${left?'bg-rose-500':'bg-sky-600'}`}>{left?'🐉 HỌC SINH 1':'🦈 HỌC SINH 2'}</span>
+                    <span className="rounded-full px-2 py-1 text-xs font-black bg-amber-200 text-amber-950">⭐ {stars} &nbsp; | &nbsp; ✅ {count}/15</span>
+                </div>
+                <div className="w-full grid grid-cols-[repeat(15,minmax(0,1fr))] gap-0.5 mt-2" aria-label="Danh sách bài của học sinh">
+                    {exercises.map((item,j)=><button key={item.id} disabled={pending} title={`Bài ${item.id}`} onClick={()=>load(j)} className={`rounded border text-xs font-black py-0.5 ${j===index?'bg-[#7c2d12] text-white border-amber-500':results[item.id]?'bg-emerald-500 text-white border-emerald-700':'bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-200'}`}>{results[item.id]&&j!==index?'✓':item.id}</button>)}
+                </div>
+                <div className="w-full flex flex-wrap items-center justify-between gap-1 my-1.5">
+                    <span className="text-sm font-black text-[#7c2d12]">Bài {ex.id}/30 · {Object.keys(ex.pieces).length} quân</span>
+                    <span className={`rounded-lg px-3 py-1 text-sm font-black border-2 ${ex.turn==='w'?'bg-white text-slate-900 border-amber-400':'bg-slate-800 text-white border-slate-900'}`}>{ex.turn==='w'?'⚪ TRẮNG GIẢI CHIẾU':'⚫ ĐEN GIẢI CHIẾU'}</span>
+                </div>
+                <div className="mate-board-wrap relative shrink-0">
+                    <div className={`chess-board-split ${result?'board-glow-green':feedback?.bad?'board-glow-red':''}`}>
+                        {Array.from({length:64},(_,idx)=>{
+                            const r=Math.floor(idx/8),c=idx%8,light=(r+c)%2===0,code=board[`${r},${c}`];
+                            const sel=selected&&selected[0]===r&&selected[1]===c;
+                            const chk=checkedKing&&checkedKing[0]===r&&checkedKing[1]===c;
+                            return <button type="button" key={idx} aria-label={`${toSquareCoord(r,c)}${code?' '+PIECE_VN_NAME[code[1]]+' '+(code[0]==='w'?'Trắng':'Đen'):''}`} onClick={()=>squareClick(r,c)} className={`relative flex items-center justify-center min-w-0 min-h-0 ${light?'sq-light':'sq-dark'} ${sel?'sq-selected':''} ${chk?'sq-king-check':''}`}>
+                                {c===0&&<span className={`absolute top-0 left-0.5 text-[10px] font-black ${light?'text-[#9a3412]':'text-[#fef3c7]'}`}>{8-r}</span>}
+                                {r===7&&<span className={`absolute bottom-0 right-0.5 text-[10px] font-black ${light?'text-[#9a3412]':'text-[#fef3c7]'}`}>{BOARD_FILES[c]}</span>}
+                                {code&&<div className="piece-svg-wrap z-10"><ChessPiece type={code[1]} color={code[0]}/></div>}
+                            </button>;
+                        })}
+                    </div>
+                    <BoardOverlay arrows={arrows}/>
+                </div>
+                <div aria-live="polite" className={`mate-feedback w-full mt-2 rounded-xl border px-2 py-1 text-center font-extrabold text-xs sm:text-sm ${result?'bg-emerald-50 border-emerald-300 text-emerald-900':feedback?.bad?'bg-rose-50 border-rose-300 text-rose-900':'bg-amber-50 border-amber-200 text-amber-900'}`}>
+                    {result?`🎉 VUA ĐÃ AN TOÀN! ${result.method} · ${toSquareCoord(result.move[0],result.move[1])} → ${toSquareCoord(result.move[2],result.move[3])}`:feedback?.text||'Vua đang bị chiếu! Tìm một nước đi hợp lệ để giải chiếu.'}
+                </div>
+                <div className="flex flex-wrap justify-center gap-2 mt-2">
+                    {!result&&<button onClick={()=>{SoundFX.click();setSelected(null);setFeedback(null);}} className="btn-3d bg-slate-100 border border-slate-300 rounded-xl px-3 py-1 text-xs font-black">↺ Bỏ chọn / thử lại</button>}
+                    {result&&<button onClick={()=>{SoundFX.click();setShowGift(true);}} className="btn-3d bg-amber-300 border border-amber-600 rounded-xl px-3 py-1 text-xs font-black">🎁 {pending?'Chọn quà':'Xem quà đã nhận'}</button>}
+                    {result&&count<exercises.length&&<button disabled={pending} onClick={()=>load(nextIndex())} className="btn-3d bg-emerald-600 text-white border border-emerald-800 rounded-xl px-3 py-1 text-xs font-black disabled:opacity-40">Bài tiếp theo ➜</button>}
+                    {count===exercises.length&&<span className="text-emerald-800 font-black text-sm">🏆 Đã hoàn thành 15/15 bài!</span>}
+                </div>
+                {result&&(showGift||pending)&&<div className="mate-gift-overlay absolute inset-0 z-30 rounded-2xl bg-white/95 backdrop-blur-sm overflow-y-auto p-3 flex flex-col items-center text-center bounce-in">
+                    <div className="my-auto w-full max-w-md">
+                        <div className={`inline-block rounded-full px-3 py-1 text-xs font-black text-white ${left?'bg-rose-500':'bg-sky-600'}`}>HỌC SINH {side} · BÀI {ex.id}</div>
+                        <h3 className="font-fun text-xl sm:text-2xl text-[#7c2d12] mt-2">🎉 GIẢI CỨU VUA THÀNH CÔNG!</h3>
+                        <p className="text-sm font-black text-amber-900">Chọn 1 trong 6 hộp quà bí mật</p>
+                        <p className="text-xs font-bold text-slate-600">Chỉ một hộp chứa ⭐ +1 ngôi sao!</p>
+                        <div className="grid grid-cols-3 gap-2 mt-3">
+                            {result.boxes.map((item,j)=>{const chosen=result.picked===j;const opened=result.picked!==null;return <button key={j} disabled={opened} onClick={()=>pick(j)} className={`btn-3d rounded-2xl border-2 p-2 min-h-[68px] flex flex-col items-center justify-center bg-gradient-to-b ${chosen?'from-yellow-100 to-amber-300 border-amber-600 ring-2 ring-amber-400':opened?'from-slate-100 to-slate-200 border-slate-300 opacity-50':giftColors[j]+' gift-wobble'}`}><span className="text-3xl">{chosen?item.icon:'🎁'}</span><span className="text-xs font-black">{chosen?'Đã chọn':`Hộp ${j+1}`}</span></button>;})}
+                        </div>
+                        {result.picked!==null&&<>
+                            <MazeRewardCelebration item={result.boxes[result.picked]}/>
+                            <div className="mt-3 flex flex-wrap gap-2 justify-center">
+                                <button onClick={()=>{SoundFX.click();setShowGift(false);}} className="btn-3d rounded-xl border-2 border-slate-300 bg-slate-100 px-3 py-1 text-sm font-black">Xem lại bàn cờ</button>
+                                {count<exercises.length?<button onClick={()=>load(nextIndex())} className="btn-3d rounded-xl border-2 border-emerald-800 bg-emerald-600 text-white px-3 py-1 text-sm font-black">Bài tiếp theo ➜</button>:<span className="text-emerald-800 font-black">🏆 Hoàn thành!</span>}
+                            </div>
+                        </>}
+                    </div>
+                </div>}
+            </article>;
+        }
+        function RescueAdvancedArena(){
+            const [round,setRound]=useState(0);
+            return <section className="bg-white/95 rounded-3xl p-2 sm:p-3 shadow-xl border-4 border-amber-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2 bg-amber-50 rounded-xl px-3 py-2 border-2 border-amber-200">
+                    <div><h2 className="font-fun text-lg sm:text-xl text-[#7c2d12] leading-tight">🛡️ Thử thách giải cứu vua nâng cao</h2><p className="text-xs font-bold text-amber-900">30 bài · 2 học sinh · 15 bài mỗi bên · Tự tìm cách giải chiếu · Nhận quà độc lập</p></div>
+                    <button onClick={()=>{if(window.confirm('Bắt đầu lại cả hai bên? Điểm sao và tiến độ của tab này sẽ được xóa.')){SoundFX.click();setRound(v=>v+1);}}} className="btn-3d rounded-xl border border-rose-300 bg-rose-50 text-rose-800 px-3 py-1 text-xs font-black">🔄 Làm lại cả hai</button>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3" key={round}>
+                    <RescueAdvancedPlayer side={1} exercises={RESCUE_ADVANCED_30.filter((_,i)=>i%2===0)}/>
+                    <RescueAdvancedPlayer side={2} exercises={RESCUE_ADVANCED_30.filter((_,i)=>i%2===1)}/>
+                </div>
+            </section>;
+        }
+
+
 function App() {
 
             const [activeTab, setActiveTab] = useState('problem');
@@ -4596,7 +4086,7 @@ function App() {
                                         { id: 'knowledge', label: '2. Kiến Thức Trọng Tâm' },
                                         { id: 'game', label: '3. Tính Chất Vua (25 Bài)' },
                                         { id: 'find_check', label: '4. Tìm Nước Chiếu (24 Bài)' },
-                                        { id: 'rescue_king', label: '5. Giải Cứu Vua (72 Bài)' },
+                                        { id: 'rescue_king', label: '5. Giải Cứu Vua (30 Bài NC)' },
                                         { id: 'maze', label: '6. 🏰 Mê Cung (20 Bài)' },
                                         { id: 'mate_one', label: '7. ♚ Chiếu Hết 1 Nước (30 Bài)' }
                                     ].map(tab => (
@@ -4642,7 +4132,7 @@ function App() {
                                         {activeTab === 'knowledge' && '2. Kiến Thức Trọng Tâm'}
                                         {activeTab === 'game' && '3. Tính Chất Vua (25 Bài)'}
                                         {activeTab === 'find_check' && '4. Tìm Nước Chiếu (24 Bài)'}
-                                        {activeTab === 'rescue_king' && '5. Giải Cứu Vua: Ăn - Che - Chạy (72 Bài)'}
+                                        {activeTab === 'rescue_king' && '5. Giải Cứu Vua Nâng Cao (30 Bài)'}
                                         {activeTab === 'maze' && '6. Mê Cung Hoàng Gia (20 Bài)'}
                                         {activeTab === 'mate_one' && '7. Chiếu Hết 1 Nước (30 Bài)'}
                                     </span>
@@ -5027,23 +4517,8 @@ function App() {
                                 </section>
                             )}
 
-                            {/* ============================================= */}
-                            {/* TAB 5: GIẢI CỨU VUA 72 BÀI (ĂN - CHE - CHẠY)  */}
-                            {/* ============================================= */}
-                            {activeTab === 'rescue_king' && (
-                                <section className="bg-white/95 rounded-3xl p-2.5 sm:p-3.5 shadow-xl border-4 border-amber-400 bounce-in">
-                                    <TacticalDualArena
-                                        mode="rescue_king"
-                                        heading="🛡️ Giải Cứu Vua:"
-                                        categories={[
-                                            { id: 'capture', label: '🗡️ 1. Ăn Quân Chiếu (24 Bài)', exercises: RESCUE_CAPTURE_24 },
-                                            { id: 'block', label: '🛡️ 2. Che Đường Chiếu (24 Bài)', exercises: RESCUE_BLOCK_24 },
-                                            { id: 'run', label: '🏃 3. Chạy Vua An Toàn (24 Bài)', exercises: RESCUE_RUN_24 }
-                                        ]}
-                                        onFireworks={launchFireworks}
-                                    />
-                                </section>
-                            )}
+                            {/* TAB 5: GIẢI CỨU VUA NÂNG CAO — 30 BÀI, 2 HỌC SINH */}
+                            <div style={{display: activeTab === 'rescue_king' ? 'block' : 'none'}}><RescueAdvancedArena/></div>
                             <div style={{display: activeTab === 'maze' ? 'block' : 'none'}}><RoyalMaze onFireworks={launchFireworks}/></div>
                             <div style={{display: activeTab === 'mate_one' ? 'block' : 'none'}}><MateOneArena/></div>
                         </div>
